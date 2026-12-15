@@ -288,6 +288,8 @@ export interface PuestoCenso {
   censo_mujeres: number;
   censo_hombres: number;
   censo_total: number;
+  /** UPZ donde queda el puesto (Bogotá); null en zona rural */
+  upz: string | null;
 }
 
 export interface Tendencia { dia: string; nuevos: number }

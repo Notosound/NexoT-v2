@@ -69,3 +69,14 @@ test('proporción de direcciones oficiales que el sistema entiende', async () =>
   // Las rurales ("VEREDA ...") no tienen nomenclatura urbana; el resto sí debe entenderse
   assert.ok(r.con_cuadra / r.total > 0.9, JSON.stringify(r));
 });
+
+test('UPZ: los puestos urbanos tienen UPZ y los rurales no', async () => {
+  const [r] = await base.sistema(`
+    select count(*) filter (where upz is not null)::int con_upz,
+           count(distinct upz)::int upzs,
+           count(*) filter (where upz is null and localidad_id = (select id from localidades where nombre = 'Sumapaz'))::int sumapaz_sin
+    from puestos`);
+  assert.deepEqual(r, { con_upz: 1065, upzs: 108, sumapaz_sin: 6 });
+  const [u] = await base.sistema(`select upz from puestos where nombre = 'USAQUÉN'`);
+  assert.equal(u.upz, 'Usaquen');
+});

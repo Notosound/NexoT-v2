@@ -11,6 +11,7 @@ import QRCode from 'qrcode';
 import { TERMINOS_VERSION } from './tipos';
 import { edadDesde, hoyISO, normalizar } from './utilidades';
 import crudo from './demo-puestos.json';
+import upzDemo from './demo-upz.json';
 import { codigoOficial } from './mapeoE14';
 
 const espera = (ms = 120) => new Promise((r) => setTimeout(r, ms));
@@ -27,6 +28,7 @@ const PUESTOS: Puesto[] = (crudo as Crudo[])
 const CODIGOS = new Map((crudo as Crudo[]).map((c) => [c[0], { zona: c[9], codigo: c[10] }]));
 const CENSO: PuestoCenso[] = (crudo as Crudo[]).map(([id, loc, nombre, , , lat, lon, m, h]) => ({
   id, localidad_id: loc, nombre, latitud: lat, longitud: lon, censo_mujeres: m, censo_hombres: h, censo_total: m + h,
+  upz: (upzDemo as Record<string, string>)[String(id)] ?? null,
 }));
 
 interface PersonaDemo {

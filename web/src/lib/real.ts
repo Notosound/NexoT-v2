@@ -316,7 +316,7 @@ export const api: Api = {
   },
   async censoPuestos(): Promise<PuestoCenso[]> {
     const filas = await todas((a, b) => sb.from('puestos')
-      .select('id, localidad_id, nombre, latitud, longitud, censo_mujeres, censo_hombres, censo_total').order('id').range(a, b));
+      .select('id, localidad_id, nombre, latitud, longitud, censo_mujeres, censo_hombres, censo_total, upz').order('id').range(a, b));
     // numeric de Postgres llega como texto
     return (filas as Record<string, unknown>[]).map((p) => ({
       ...(p as unknown as PuestoCenso),
