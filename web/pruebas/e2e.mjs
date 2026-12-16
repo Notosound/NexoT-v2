@@ -59,6 +59,7 @@ async function leerDescarga(page, accion) {
 const navegador = await chromium.launch();
 const erroresConsola = [];
 let pasos = 0;
+let paginaActual = null;  // para la captura cuando un paso falla
 async function paso(nombre, fn) {
   try {
     await fn();
@@ -69,12 +70,15 @@ async function paso(nombre, fn) {
     console.error(`  ✗ ${nombre}\n    ${e.message.split('\n').slice(0, 4).join('\n    ')}`);
     if (process.env.GITHUB_ACTIONS) console.log(`::error title=${nombre}::${e.message.split('\n').slice(0, 6).join(' | ').replace(/\x1b\[[0-9;]*m/g, '')}`);
     process.exitCode = 1;
+    const archivo = `falla-${nombre.normalize('NFD').replace(/[^\w]+/g, '-').slice(0, 50)}.png`;
+    await paginaActual?.screenshot({ path: join(capturas, archivo), fullPage: true }).catch(() => {});
   }
 }
 
 async function sesion(rol, viewport, encabezado = /Hola/) {
   const ctx = await navegador.newContext({ viewport, locale: 'es-CO' });
   const page = await ctx.newPage();
+  paginaActual = page;
   // Menú con todas las secciones abiertas (para administrador y coordinador arrancan cerradas)
   await page.addInitScript(() => {
     try { if (!localStorage.getItem('menu-estado')) localStorage.setItem('menu-estado', JSON.stringify({ Simpatizantes: true, 'Movilización': true, Resultados: true, 'Organización': true, Cuenta: true })); } catch { /* */ }
