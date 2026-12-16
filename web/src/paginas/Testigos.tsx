@@ -45,6 +45,9 @@ export default function Testigos() {
     }
     return [...m.entries()].filter(([, x]) => x.sin > 0).sort((a, b) => b[1].sin - a[1].sin);
   }, [cobertura]);
+  // Mesas con más inscritos: dónde ubicar primero equipos y testigos
+  const topMesas = useMemo(() => [...cobertura].filter((c) => c.simpatizantes > 0)
+    .sort((a, b) => b.simpatizantes - a.simpatizantes || a.puesto.localeCompare(b.puesto) || a.mesa - b.mesa).slice(0, 20), [cobertura]);
 
   const quitar = async (t: Testigo) => {
     if (!confirm(`¿Quitar a ${t.nombres} como testigo de ${t.puesto}?`)) return;
@@ -93,7 +96,27 @@ export default function Testigos() {
           alTerminar={(m) => { setAviso(m); setPuestoInicial(null); vivo.recargar(); }} />
       </div>
 
-      <div className="seccion">
+      <div className="seccion" style={{ display: 'grid', gap: '0.75rem' }}>
+        <Plegable titulo="Mesas con más inscritos" cuenta={topMesas.length ? `las ${topMesas.length} primeras` : undefined}>
+          {topMesas.length === 0 ? <p className="vacio">Todavía no hay simpatizantes con mesa.</p> : (
+            <>
+              <p className="ayuda">Las mesas donde votan más simpatizantes. Ahí conviene ubicar primero a los testigos y al equipo del día de la elección.</p>
+              <div className="envoltura-tabla"><table className="tabla compacta">
+                <thead><tr><th>Puesto</th><th className="num">Mesa</th><th className="num">Inscritos</th><th>Testigo</th></tr></thead>
+                <tbody>{topMesas.map((c) => (
+                  <tr key={`${c.puesto_id}-${c.mesa}`}>
+                    <td>{c.puesto}<small>{c.localidad}</small></td>
+                    <td className="num">{c.mesa}</td>
+                    <td className="num">{c.simpatizantes}</td>
+                    <td>{c.cubierta ? <span className="estado activo">Tiene testigo</span> : (
+                      <button type="button" className="boton chico" onClick={() => { setPuestoInicial({ id: c.puesto_id, nombre: c.puesto, localidadId: c.localidad_id }); window.scrollTo({ top: 0, behavior: 'smooth' }); }}>Asignar</button>
+                    )}</td>
+                  </tr>
+                ))}</tbody>
+              </table></div>
+            </>
+          )}
+        </Plegable>
         <Plegable titulo="Testigos asignados" cuenta={`${testigos.length}`}>
           {testigos.length === 0 ? <p className="vacio">Todavía no hay testigos.</p> : (
             <div className="envoltura-tabla"><table className="tabla apilable">
