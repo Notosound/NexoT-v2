@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useSesion } from '../lib/sesion';
-import type { Demografia, Localidad, LocalidadE14, PuestoCenso, Tendencia } from '../lib/tipos';
+import type { Demografia, FilaBarrio, Localidad, LocalidadE14, PuestoCenso, Tendencia } from '../lib/tipos';
 import { CalendarDays, MapPin, Users, UserRound, Vote } from 'lucide-react';
 import { useEnVivo } from '../lib/enVivo';
 import EnVivo from '../componentes/EnVivo';
@@ -40,6 +40,7 @@ export default function Tablero() {
   const [puestos, setPuestos] = useState<PuestoCenso[]>([]);
   const [localidades, setLocalidades] = useState<Localidad[]>([]);
   const [tendencia, setTendencia] = useState<Tendencia[]>([]);
+  const [barrios, setBarrios] = useState<FilaBarrio[]>([]);
   const [, setActualizado] = useState<Date | null>(null);
   const [e14, setE14] = useState<{ nombre: string; localidades: LocalidadE14[] } | null>(null);
   const [error, setError] = useState('');
@@ -52,8 +53,8 @@ export default function Tablero() {
 
   const cargar = useCallback(async () => {
     try {
-      const [d, t] = await Promise.all([api.demografia(), api.tendencia()]);
-      setFilas(d); setTendencia(t); setActualizado(new Date()); setError('');
+      const [d, t, b] = await Promise.all([api.demografia(), api.tendencia(), api.simpatizantesPorBarrio()]);
+      setFilas(d); setTendencia(t); setBarrios(b); setActualizado(new Date()); setError('');
     } catch (e) {
       setError(mensajeError(e));
     }
@@ -168,6 +169,24 @@ export default function Tablero() {
     };
   }, [filas, puestos, sexo, edad, localidadId, upz, upzDePuesto, nombreLocalidad, censoDe]);
 
+  // Barrios donde viven: respeta sexo, edad, localidad y UPZ (del barrio)
+  const filasBarrio = useMemo(() => {
+    const m = new Map<number, { nombre: string; localidad: string; detalle: string; personas: number }>();
+    for (const f of barrios) {
+      if ((localidadId != null && f.localidad_id !== localidadId) || (upz && f.upz !== upz)) continue;
+      if ((sexo && f.sexo !== sexo) || (edad && f.rango_edad !== edad)) continue;
+      const e = m.get(f.barrio_id) ?? { nombre: f.barrio, localidad: f.localidad, detalle: localidadId == null ? f.localidad : f.upz ? `UPZ ${f.upz}` : '', personas: 0 };
+      e.personas += f.personas;
+      m.set(f.barrio_id, e);
+    }
+    // Hay barrios con el mismo nombre en dos localidades: se distinguen
+    const veces = new Map<string, number>();
+    for (const b of m.values()) veces.set(b.nombre, (veces.get(b.nombre) ?? 0) + 1);
+    return [...m.values()]
+      .map((b) => (veces.get(b.nombre)! > 1 ? { ...b, nombre: `${b.nombre} (${b.localidad})` } : b))
+      .sort((a, b) => b.personas - a.personas);
+  }, [barrios, sexo, edad, localidadId, upz]);
+
   const ultimos30 = useMemo(() => {
     const m = new Map(tendencia.map((t) => [t.dia, t.nuevos]));
     const dias: { dia: string; nuevos: number }[] = [];
@@ -276,6 +295,15 @@ export default function Tablero() {
             <div className="tarjeta">
               <div className="tarjeta-titulo"><h2>Edad y sexo</h2>{edad && <small>filtro de edad: {edad}</small>}</div>
               <PiramideG filas={datos.piramide.map((p) => ({ rango: p.rango, mujeres: p.f, hombres: p.m }))} />
+            </div>
+            <div className="tarjeta">
+              <div className="tarjeta-titulo">
+                <h2>Barrios con más simpatizantes <QueEs>Es el barrio donde vive cada persona, según la lista oficial de barrios de Bogotá. Solo cuenta a quienes se les anotó el barrio al registrarlos.</QueEs></h2>
+                <small>dónde viven</small>
+              </div>
+              {filasBarrio.length
+                ? <BarrasH limite={8} filas={filasBarrio.map((b) => ({ nombre: b.nombre, valores: [b.personas], detalle: b.detalle }))} />
+                : <p className="ayuda">Aún no hay simpatizantes con barrio anotado{hayFiltros || upz ? ' con estos filtros' : ''}.</p>}
             </div>
             {t14 && t14.verif > 0 && (
               <div className="tarjeta">

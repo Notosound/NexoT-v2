@@ -2,7 +2,7 @@
 // catálogo de puestos, que es el oficial y público). Sirve para ver y probar
 // el panel sin Supabase. Nunca se incluye en el build normal.
 import type {
-  Api, Demografia, FilaImportacion, PuestoCenso, Tendencia,
+  Api, Barrio, Demografia, FilaBarrio, FilaImportacion, PuestoCenso, Tendencia,
   Eleccion, EstadoMesa, CalidadLider, PuestoCodigos, RegistrosMesa, ResultadoFilaE14, LiderE14, LocalidadE14, MesaE14, PuestoE14, TotalesE14, GrupoRevision, Importacion, Lider, Localidad, MiembroEquipo,
   PersonaFila, Puesto, Rol, Sesion, Sexo, Sugerencia, Compromiso, Testigo,
   Politica, SolicitudDatos, AccionSensible, FactorDosPasos, Historico, PotencialPuesto, FilaHistoricoResultado, MetaLider, RankingFila, Semaforo, Evento, Asistente, LecturaE14, ResultadoLectura,
@@ -12,6 +12,7 @@ import { TERMINOS_VERSION } from './tipos';
 import { edadDesde, hoyISO, normalizar } from './utilidades';
 import crudo from './demo-puestos.json';
 import upzDemo from './demo-upz.json';
+import barriosCrudos from './demo-barrios.json';
 import { codigoOficial } from './mapeoE14';
 
 const espera = (ms = 120) => new Promise((r) => setTimeout(r, ms));
@@ -36,7 +37,7 @@ interface PersonaDemo {
   fechaNacimiento: string | null; edad: number | null; edadEn: string | null; telefono: string | null;
   localidadId: number | null; puestoId: number | null; puestoReportado: string | null; direccionReportada: string | null;
   mesa: number | null; creadoEn: string; eliminada: boolean; origen?: string;
-  compromiso?: Compromiso; contactosN?: number; transporte?: boolean;
+  compromiso?: Compromiso; contactosN?: number; transporte?: boolean; barrioId?: number | null;
 }
 
 // Generador pseudoaleatorio con semilla: los mismos datos en cada carga
@@ -88,6 +89,19 @@ for (let i = 0; i < 600; i++) {
     creadoEn: new Date(Date.now() - (80 * Math.pow(i / 600, 1.5) + ((i * 7919) % 97) / 60) * 86_400_000).toISOString(), eliminada: false,
   });
 }
+
+// Barrios oficiales (lista fija). A 4 de cada 5 personas se les asigna uno de
+// la misma UPZ de su puesto (o de su localidad), sin tocar el azar de arriba.
+const BARRIOS: Barrio[] = (barriosCrudos as [number, string, string | null][])
+  .map(([loc, nombre, upz], i) => ({ id: i + 1, localidad_id: loc, nombre, upz }));
+personas.forEach((p, i) => {
+  if (i % 5 === 4 || p.localidadId == null) return;
+  const upz = p.puestoId == null ? null : (upzDemo as Record<string, string>)[String(p.puestoId)] ?? null;
+  const deLoc = BARRIOS.filter((b) => b.localidad_id === p.localidadId);
+  const cerca = upz ? deLoc.filter((b) => b.upz === upz) : [];
+  const opciones = cerca.length ? cerca : deLoc;
+  if (opciones.length) p.barrioId = opciones[(i * 7919) % opciones.length].id;
+});
 
 // ── E14 en memoria (misma regla que la base de datos) ──
 const elecciones: Eleccion[] = [{ id: 'e-1', nombre: 'Senado 2026 (demo)', fecha: '2026-03-08', modo_digitacion: 'doble' }];
@@ -320,7 +334,7 @@ function aFila(p: PersonaDemo): PersonaFila {
     puesto: PUESTOS.find((x) => x.id === p.puestoId)?.nombre ?? null, puesto_reportado: p.puestoReportado,
     mesa: p.mesa, ubicacion_estado: estado(p), creado_en: p.creadoEn,
     compromiso: p.compromiso ?? 'sin_contactar', contactos_n: p.contactosN ?? 0, lider_id: p.liderId,
-    necesita_transporte: !!p.transporte, barrio: null,
+    necesita_transporte: !!p.transporte, barrio: BARRIOS.find((b) => b.id === p.barrioId)?.nombre ?? null,
   };
 }
 const exportaciones: { tipo: string; filas: number; en?: string; usuario?: string }[] = [];
@@ -356,6 +370,7 @@ export const api: Api = {
   async puestos(localidadId) { await espera(60); return PUESTOS.filter((p) => p.localidad_id === localidadId).sort((a, b) => a.nombre.localeCompare(b.nombre)); },
   async sugerirPuesto(loc, nombre, dir) { await espera(80); return sugerir(loc, nombre, dir); },
 
+  async barrios() { await espera(40); return BARRIOS; },
   async lideres() {
     await espera();
     return misLideres().map((l) => ({ ...l, registrados: personas.filter((p) => !p.eliminada && p.liderId === l.id).length }));
@@ -388,6 +403,7 @@ export const api: Api = {
       localidadId: puesto?.localidad_id ?? p.localidadId, puestoId: puestoId ?? null,
       puestoReportado: puestoId ? null : p.puestoReportado, direccionReportada: puestoId ? null : p.direccionReportada,
       mesa: puesto ? mesaValida : p.mesa, creadoEn: new Date().toISOString(), eliminada: false,
+      barrioId: p.barrioId ?? null,
     };
     personas.unshift(nueva);
     return { ubicacion_estado: estado(nueva), puesto: puesto?.nombre ?? null };
@@ -423,6 +439,26 @@ export const api: Api = {
       const fila = m.get(k) ?? {
         localidad_id: loc?.id ?? null, localidad: loc?.nombre ?? 'Sin lugar de votación',
         puesto_id: puesto?.id ?? null, puesto: puesto?.nombre ?? null,
+        rango_edad: rango, sexo: p.sexo ?? 'sin dato', personas: 0,
+      };
+      fila.personas++;
+      m.set(k, fila);
+    }
+    return [...m.values()];
+  },
+  async simpatizantesPorBarrio(): Promise<FilaBarrio[]> {
+    await espera();
+    if (!['admin', 'coordinador', 'candidato'].includes(yo().rol)) return [];
+    const m = new Map<string, FilaBarrio>();
+    for (const p of personas.filter((x) => !x.eliminada && x.barrioId != null)) {
+      const b = BARRIOS.find((x) => x.id === p.barrioId);
+      if (!b) continue;
+      const e = edadDesde(p.fechaNacimiento, p.edad, p.edadEn);
+      const rango = e == null ? 'sin dato' : e < 25 ? '18-24' : e < 35 ? '25-34' : e < 45 ? '35-44' : e < 55 ? '45-54' : e < 65 ? '55-64' : '65+';
+      const k = `${b.id}|${rango}|${p.sexo}`;
+      const fila = m.get(k) ?? {
+        barrio_id: b.id, barrio: b.nombre, upz: b.upz, localidad_id: b.localidad_id,
+        localidad: LOCALIDADES.find((l) => l.id === b.localidad_id)?.nombre ?? '',
         rango_edad: rango, sexo: p.sexo ?? 'sin dato', personas: 0,
       };
       fila.personas++;

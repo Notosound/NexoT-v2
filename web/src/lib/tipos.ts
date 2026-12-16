@@ -157,6 +157,8 @@ export interface NuevaPersona {
   puestoReportado: string | null;
   direccionReportada: string | null;
   mesa: number | null;
+  /** Barrio donde vive (lista oficial), opcional */
+  barrioId?: number | null;
   /** Cuándo se capturó (registros guardados sin señal y enviados después) */
   capturadoEn?: string;
 }
@@ -279,6 +281,26 @@ export interface Demografia {
   personas: number;
 }
 
+/** Barrio oficial de Bogotá (sectores catastrales UAECD) */
+export interface Barrio {
+  id: number;
+  localidad_id: number;
+  nombre: string;
+  upz: string | null;
+}
+
+/** Simpatizantes por barrio donde viven (solo cifras) */
+export interface FilaBarrio {
+  barrio_id: number;
+  barrio: string;
+  upz: string | null;
+  localidad_id: number;
+  localidad: string;
+  rango_edad: string;
+  sexo: string;
+  personas: number;
+}
+
 export interface PuestoCenso {
   id: number;
   localidad_id: number;
@@ -331,6 +353,7 @@ export interface Api {
   localidades(): Promise<Localidad[]>;
   puestos(localidadId: number): Promise<Puesto[]>;
   sugerirPuesto(localidadId: number | null, nombre: string, direccion: string): Promise<Sugerencia | null>;
+  barrios(): Promise<Barrio[]>;
   // líderes
   lideres(): Promise<Lider[]>;
   crearLider(d: { nombre: string; cedula: string | null; telefono: string | null; meta: number; coordinadorId: string | null }): Promise<void>;
@@ -341,6 +364,7 @@ export interface Api {
   eliminarPersona(id: string): Promise<void>;
   resumen(): Promise<Resumen>;
   demografia(): Promise<Demografia[]>;
+  simpatizantesPorBarrio(): Promise<FilaBarrio[]>;
   censoPuestos(): Promise<PuestoCenso[]>;
   tendencia(): Promise<Tendencia[]>;
   // revisión de puestos
