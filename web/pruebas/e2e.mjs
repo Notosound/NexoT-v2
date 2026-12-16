@@ -873,7 +873,9 @@ console.log('Campaña: seguimiento, Día D, testigos y alertas');
     await page.locator('.cifra-tarjeta', { hasText: 'mesas sin testigo' }).locator('text=/^[1-9]/').first().waitFor();
     // Mesas con más inscritos: ordenadas de mayor a menor
     await page.locator('summary', { hasText: 'Mesas con más inscritos' }).click();
-    const inscritos = (await page.locator('table', { has: page.getByRole('columnheader', { name: 'Inscritos' }) }).locator('tbody tr td:nth-child(3)').allTextContents()).map(Number);
+    const celdas = page.locator('table', { has: page.getByRole('columnheader', { name: 'Inscritos' }) }).locator('tbody tr td:nth-child(3)');
+    await celdas.first().waitFor();
+    const inscritos = (await celdas.allTextContents()).map(Number);
     assert.ok(inscritos.length > 0 && inscritos.every((n, i) => i === 0 || n <= inscritos[i - 1]), inscritos.join(','));
     await page.screenshot({ path: join(capturas, '42-testigos.png'), fullPage: true });
   });
