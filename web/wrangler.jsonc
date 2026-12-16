@@ -8,5 +8,7 @@
     "directory": "./dist",
     // Cualquier ruta (/registrar, /personas…) devuelve el panel
     "not_found_handling": "single-page-application"
-  }
+  },
+  // Vista previa de cada PR (npx wrangler preview): usa la misma configuración
+  "previews": {}
 }
