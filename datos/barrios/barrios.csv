@@ -1,0 +1,1205 @@
+localidad,nombre,upz,rural,sectores
+01,Acacias Usaquen,Los Cedros,False,008510
+01,Altos de Serrezuela,,False,238111
+01,Barrancas,San Cristobal Norte,False,008507
+01,Barrancas Norte,San Cristobal Norte,False,008506
+01,Barrancas Oriental I,,False,008551
+01,Barrancas Oriental Rural,,True,108103
+01,Bella Suiza,Usaquen,False,008404
+01,Bosque de Pinos,San Cristobal Norte,False,008520
+01,Bosque de Pinos I,Los Cedros,False,008536
+01,Bosque de Pinos III,Los Cedros,False,008538
+01,Bosque de Pinos III Rural,San Cristobal Norte,True,108113
+01,Buenavista,Verbenal,False,008535
+01,Canaima,Paseo De Los Libertadores,False,008544
+01,Caobos Salazar,Los Cedros,False,008518
+01,Cedritos,Los Cedros,False,008512
+01,Cedro Narvaez,Los Cedros,False,008511
+01,Cedro Salazar,Los Cedros,False,008508
+01,Country Club,Country Club,False,008402
+01,El Cerezo,Verbenal,False,008527
+01,El Contador,Los Cedros,False,008514
+01,El Redil,La Uribe,False,008532
+01,El Rocio Norte,Verbenal,False,008522
+01,El Toberin,Toberin,False,008501
+01,El Vervenal,Verbenal,False,008526
+01,Escuela de Caballeria I,Usaquen,False,008409
+01,Escuela de Caballeria II,Usaquen,False,008419
+01,Escuela de Infanteria,Usaquen,False,008410
+01,Estrella del Norte,Toberin,False,008519
+01,Ginebra,Usaquen,False,008405
+01,Ginebra II,Usaquen,False,008425
+01,Horizontes Norte,Verbenal,False,008533
+01,La Calleja,Country Club,False,008401
+01,La Carolina,Country Club,False,008403
+01,La Cita,San Cristobal Norte,False,008504
+01,La Estrellita,,False,208203
+01,La Estrellita I,Verbenal,False,008540 008549
+01,La Estrellita III,Verbenal,False,008547
+01,La Granja Norte,La Uribe,False,008524
+01,La Liberia,Toberin,False,008517
+01,La Pradera Norte,Toberin,False,008502
+01,La Uribe,La Uribe,False,008525
+01,Las Delicias del Carmen II Sector,Usaquen,False,208129
+01,Las Margaritas,Los Cedros,False,008530
+01,Las Orquideas,Toberin,False,008516
+01,Lisboa,Los Cedros,False,008513
+01,Los Cedros,Los Cedros,False,008515
+01,Los Cedros Oriental,Los Cedros,False,008509
+01,Mirador del Norte,Verbenal,False,008545
+01,Molinos Norte,Santa Barbara,False,008416
+01,Paramo,,True,108104
+01,Paramo II Rural,,True,108112
+01,Paramo III Rural,,True,108114
+01,Paramo Urbano I,Usaquen,False,008420
+01,Rincon del Chico,Santa Barbara,False,008411
+01,San Antonio Noroccidental,La Uribe,False,008528
+01,San Antonio Norte,Verbenal,False,008523
+01,San Cristobal Norte,San Cristobal Norte,False,008505
+01,San Gabriel Norte,Usaquen,False,008406
+01,San Gabriel Norte II,Usaquen,False,008426
+01,San Jose de Usaquen,La Uribe,False,008529
+01,San Patricio,Santa Barbara,False,008418
+01,Santa Ana,Usaquen,False,008408
+01,Santa Ana Occidental,Usaquen,False,008414
+01,Santa Barbara Central,Santa Barbara,False,008415
+01,Santa Barbara Occidental,Santa Barbara,False,008417
+01,Santa Barbara Oriental,Usaquen,False,008413
+01,Santa Bibiana,Santa Barbara,False,008412
+01,Santa Cecilia Puente Norte,San Cristobal Norte,False,008543
+01,Santa Teresa,La Uribe,False,008503
+01,Segundo Contador,Los Cedros,False,008424
+01,Tibabita,Verbenal,False,008521
+01,Tibabita I,Verbenal,False,008542
+01,Tibabita II,,True,108115
+01,Tibabita Rural,Paseo De Los Libertadores,True,108102
+01,Tibabita Rural I,,True,108111
+01,Tibabita el Rosario,Paseo De Los Libertadores,False,208132
+01,Torca,Paseo De Los Libertadores,False,208130
+01,Torca I,Paseo De Los Libertadores,False,008539
+01,Torca II,Paseo De Los Libertadores,False,208128
+01,Torca III,Paseo De Los Libertadores,False,208131
+01,Torca Rural I,,True,108101
+01,Torca Rural II,,True,108110
+01,Usaquen,Usaquen,False,008407
+01,Verbenal San Antonio,Verbenal,False,008537
+02,Antiguo Country,Chico Lago,False,008314
+02,Bellavista,El Refugio,False,008305
+02,Bosque Calderon,Pardo Rubio,False,008207
+02,Cataluna,Chapinero,False,008111
+02,Chapinero Central,Chapinero,False,008213
+02,Chapinero Norte,Chapinero,False,008214
+02,Chico Norte,Chico Lago,False,008307
+02,Chico Norte II Sector,Chico Lago,False,008301
+02,Chico Norte III Sector,Chico Lago,False,008315
+02,El Bagazal,El Refugio,False,008319 101101
+02,El Chico,Chico Lago,False,008308
+02,El Nogal,El Refugio,False,008311
+02,El Paraiso,Pardo Rubio,False,008110
+02,El Refugio,El Refugio,False,008303
+02,El Refugio I,,False,201105
+02,El Refugio II,,False,201108
+02,El Refugio Zona II,El Refugio,False,008320
+02,El Retiro,El Refugio,False,008310
+02,Emaus,El Refugio,False,008202
+02,Espartillal,Chico Lago,False,008312
+02,Granada,Pardo Rubio,False,008204
+02,Ingemar,Pardo Rubio,False,008215
+02,Ingemar I,Pardo Rubio,False,201109
+02,Ingemar Oriental I,,False,201110
+02,Ingemar Oriental II,Pardo Rubio,False,008321
+02,Ingemar Oriental Rural,,True,101103
+02,Juan Xxiii,Pardo Rubio,False,008211
+02,La Cabrera,El Refugio,False,008309
+02,La Esperanza,,False,208107
+02,La Salle,Pardo Rubio,False,008206
+02,Lago Gaitan,Chico Lago,False,008313
+02,Las Acacias,Pardo Rubio,False,008203
+02,Los Rosales,El Refugio,False,008304
+02,Maria Cristina,Pardo Rubio,False,008205
+02,Marly,Chapinero,False,008212
+02,Paramo I,,True,108109
+02,Paramo I Rural,El Refugio,True,101110
+02,Paramo II,,True,108108
+02,Paramo IV,,False,208101
+02,Paramo Rural V,San Isidro - Patios,False,208127
+02,Paramo Urbano,,False,208104
+02,Pardo Rubio,Pardo Rubio,False,008208
+02,Pardo Rubio I,Pardo Rubio,False,201508
+02,Porciuncula,Chico Lago,False,008306
+02,Quinta Camacho,Chico Lago,False,008201
+02,San Isidro,San Isidro - Patios,False,208111
+02,San Isidro Rural,,False,208108
+02,San Isidro Rural II,San Isidro - Patios,False,208126
+02,San Luis Altos del Cabo Rural,San Isidro - Patios,False,208110
+02,San Luis Altos del Cabo Rural II,San Isidro - Patios,False,208125
+02,Seminario,El Refugio,False,008302
+02,Siberia,,True,101502
+02,Siberia Central,Pardo Rubio,False,008220
+02,Siberia II,,False,201503
+02,Siberia Urbano,Pardo Rubio,False,008221 008322
+02,Sucre,Chapinero,False,008112
+03,Bosque Izquierdo,La Macarena,False,008106
+03,El Dorado,Lourdes,False,003209
+03,El Guavio,Lourdes,False,003205
+03,El Rocio,Lourdes,False,003208
+03,Girardot,Lourdes,False,003211
+03,Hoya Teusaca,,True,101201
+03,La Alameda,Las Nieves,False,003101
+03,La Capuchina,Las Nieves,False,003108
+03,La Macarena,La Macarena,False,008105
+03,La Merced,Sagrado Corazon,False,008103
+03,La Pena,Lourdes,False,003206
+03,La Perseverancia,La Macarena,False,008104
+03,La Perseverancia I,La Macarena,False,201408
+03,La Peña I,,False,003221
+03,La Peña Rural,,False,201404
+03,Las Cruces,Las Cruces,False,003202
+03,Las Nieves,Las Nieves,False,003102
+03,Los Laches,Lourdes,False,003207
+03,Lourdes,Lourdes,False,003212
+03,Parque Nacional,Sagrado Corazon,False,008102
+03,Parque Nacional Oriental,,True,101405
+03,Ramirez,Lourdes,False,003210
+03,Sagrado Corazon,Sagrado Corazon,False,008101
+03,Samper,Sagrado Corazon,False,008108
+03,San Bernardo,Las Cruces,False,003201
+03,San Diego,Sagrado Corazon,False,008107
+03,San Francisco Rural,Lourdes,False,003215
+03,San Martin,Sagrado Corazon,False,008109
+03,Santa Ines,Las Nieves,False,003107
+03,Veracruz,Las Nieves,False,003109
+04,Aguas Claras,,False,201304
+04,Aguas Claras I,,False,001119
+04,Altamira,La Gloria,False,001315
+04,Altos del Poblado,La Gloria,False,001333
+04,Altos del Zipa,San Blas,False,001342
+04,Altos del Zuque,La Gloria,False,001331
+04,Arboleda Santa Teresita,Los Libertadores,False,001362
+04,Atenas,20 De Julio,False,001305
+04,Barcelona Sur,20 De Julio,False,001424
+04,Bellavista Sur,San Blas,False,001313
+04,Bello Horizonte,20 De Julio,False,001304
+04,Bosque de los Alpes,San Blas,False,001339
+04,Buenos Aires,Sosiego,False,001102
+04,Calvo Sur,Sosiego,False,001210
+04,Canada O Guira,Los Libertadores,False,001330
+04,Chiguaza Urbano,La Gloria,False,001358
+04,Ciudad Londres I,Los Libertadores,False,001346
+04,Ciudad Londres I Rural,Los Libertadores,True,101407
+04,Colmena I los Pinares,Los Libertadores,False,001363
+04,Cordoba,20 De Julio,False,001303
+04,El Paraiso,Los Libertadores,False,001329
+04,El Pinar,Los Libertadores,False,001324
+04,El Triangulo,,False,201302
+04,El Triangulo I,,False,001121
+04,El Triangulo II,,False,201318
+04,Granada Sur,20 De Julio,False,001301
+04,Hoya San Cristobal,,True,101301
+04,Juan Rey (la Paz),Los Libertadores,False,001325
+04,La Arboleda Rural,,True,101309
+04,La Belleza,Los Libertadores,False,001338
+04,La Gloria Occidental,La Gloria,False,001311
+04,La Gloria Oriental,La Gloria,False,001319
+04,La Maria,Sosiego,False,001109
+04,La Victoria,La Gloria,False,001310
+04,Las Brisas,Sosiego,False,001101
+04,Las Gaviotas,Los Libertadores,False,001334
+04,Las Guacamayas I,La Gloria,False,001355
+04,Las Guacamayas II,La Gloria,False,001352
+04,Las Guacamayas III,La Gloria,False,001354
+04,Las Guacamayas IV,La Gloria,False,001353
+04,Las Lomas,20 De Julio,False,001409
+04,Las Mercedes,San Blas,False,001107
+04,Los Alpes,San Blas,False,001312
+04,Los Laureles Sur Oriental I,,False,001118
+04,Los Libertadores,Los Libertadores,False,001327
+04,Modelo Sur,Sosiego,False,001209
+04,Molino Rural,,True,101302
+04,Molinos de Oriente,San Blas,False,001104
+04,Monte Carlo,San Blas,False,001115
+04,Montebello,20 De Julio,False,001302
+04,Moralba,La Gloria,False,001316
+04,Narino Sur,Sosiego,False,001207
+04,Nueva Delhi,Los Libertadores,False,001323
+04,Nueva Gloria,Los Libertadores,False,001320
+04,Primero de Mayo,Sosiego,False,001112
+04,Puente Colorado,La Gloria,False,001317
+04,Quindio,La Gloria,False,001318
+04,Quinta Ramos,Sosiego,False,001206
+04,Ramajal,San Blas,False,001307
+04,San Blas,San Blas,False,001106
+04,San Blas II,San Blas,False,001113
+04,San Cristobal Sur,San Blas,False,001108
+04,San Isidro,20 De Julio,False,001406
+04,San Javier,Sosiego,False,001110
+04,San Jose Sur Oriental,La Gloria,False,001314
+04,San Martin Sur,La Gloria,False,001321
+04,San Pedro,San Blas,False,001306
+04,San Rafael Usme,Los Libertadores,False,001322
+04,San Rafael Usme Rural I,Los Libertadores,True,101408
+04,San Vicente,San Blas,False,001309
+04,Santa Ana Sur,Sosiego,False,001111
+04,Santa Ines Sur,San Blas,False,001308
+04,Santa Ines Sur II,San Blas,False,001357
+04,Santa Rita Sur Oriental,Los Libertadores,False,001328
+04,Sociego,Sosiego,False,001205
+04,Suramerica,20 De Julio,False,001407
+04,Tibaque,,True,101306
+04,Tibaque I,,False,201306
+04,Tibaque III,San Blas,False,201317
+04,Tibaque Urbano,San Blas,False,001116
+04,Veinte de Julio,20 De Julio,False,001405
+04,Velodromo,Sosiego,False,001114
+04,Villa de los Alpes,20 De Julio,False,001408
+04,Villa de los Alpes I,20 De Julio,False,001430
+04,Villa del Cerro,Los Libertadores,False,001356
+04,Villabel,Los Libertadores,False,001332
+04,Vitelma,San Blas,False,001103
+04,Yomasa,Los Libertadores,False,001350
+05,Alaska,Danubio,False,002551
+05,Antonio Jose de Sucre,Comuneros,False,002571
+05,Arrayan,,True,102910
+05,Arrayanes I,Parque Entrenubes,False,002601
+05,Arrayanes V,Parque Entrenubes,False,002625
+05,Barranquillita,Gran Yomasa,False,002525
+05,Bolonia,Gran Yomasa,False,002605
+05,Bolonia I,Parque Entrenubes,False,002626 202203
+05,Brisas del Llano,Ciudad Usme,False,002635
+05,Centro Usme,Ciudad Usme,False,202601 202602
+05,Centro Usme Rural,Ciudad Usme,True,102601
+05,Centro Usme Rural II,Ciudad Usme,True,102603
+05,Centro Usme Urbano,Ciudad Usme,False,002599
+05,Centro Usme Urbano I,Ciudad Usme,False,002644 202603
+05,Chapinerito,Alfonso Lopez,False,002610
+05,Charala,Comuneros,False,002611
+05,Chiguaza Rural,,True,101308
+05,Chisaca,,True,102116
+05,Chuniza,Comuneros,False,002537
+05,Ciudad Londres Rural,,True,102312
+05,Comuneros,Comuneros,False,002543
+05,Curubital,,True,102911
+05,Danubio,Danubio,False,002519
+05,Danubio II,Danubio,False,002577
+05,Desarrollo Brazuelos,Comuneros,False,002592
+05,Desarrollo Brazuelos I,Comuneros,False,002556
+05,Dona Liliana,La Flora,False,001345
+05,Duitama,Danubio,False,002550
+05,El Bosque,Gran Yomasa,False,002609
+05,El Bosque Central,Ciudad Usme,True,102406
+05,El Bosque Central I,Gran Yomasa,False,002608
+05,El Bosque Sur Oriental,,True,102309
+05,El Bosque Sur Oriental Rural I,,True,102310
+05,El Bosque Sur Oriental Rural III,Ciudad Usme,False,202309
+05,El Curubo,Gran Yomasa,False,002606
+05,El Destino,,False,232808
+05,El Hato,,True,102112
+05,El Mochuelo Oriental Rural,Comuneros,True,104132
+05,El Nevado,Gran Yomasa,False,002631
+05,El Nevado II,Parque Entrenubes,False,002629
+05,El Nuevo Portal,Alfonso Lopez,False,002616
+05,El Nuevo Portal II,Alfonso Lopez,False,002620
+05,El Nuevo Portal II Rural,Ciudad Usme,False,202506
+05,El Pedregal,Gran Yomasa,False,002563
+05,El Pedregal II,Gran Yomasa,False,002640
+05,El Portal Urbano,Alfonso Lopez,False,002642
+05,El Portal del Divino,Alfonso Lopez,False,002630
+05,El Porvenir de los Soches,,True,102110
+05,El Progreso Usme,Alfonso Lopez,False,002613
+05,El Refugio I,Alfonso Lopez,False,002617
+05,El Salteador,Ciudad Usme,False,002643
+05,El Tuno,Ciudad Usme,False,002634
+05,El Uval,Ciudad Usme,False,202502
+05,El Uval I,Ciudad Usme,False,202514
+05,El Uval II,Ciudad Usme,False,202513
+05,El Uval III,Ciudad Usme,False,202515
+05,El Uval Rural,,True,102502
+05,El Virrey,Comuneros,False,002548
+05,Fiscala Alta,Parque Entrenubes,False,002602
+05,Gran Yomasa,Gran Yomasa,False,002506
+05,Granada Sur,Comuneros,False,002541
+05,Juan Jose Rondon I,La Flora,False,001336
+05,Juan Rey Sur,La Flora,False,001347
+05,La Andrea,Gran Yomasa,False,002524
+05,La Aurora,Gran Yomasa,False,002503
+05,La Cabana,Gran Yomasa,False,001348 002527
+05,La Comuna,Alfonso Lopez,False,002612
+05,La Esperanza Sur,Gran Yomasa,False,002607
+05,La Esperanza Sur I,Ciudad Usme,False,202204
+05,La Esperanza de Usme,Comuneros,False,002615
+05,La Fiscala,Danubio,False,002590
+05,La Fiscala Norte,Danubio,False,002597
+05,La Huerta,Ciudad Usme,False,002636
+05,La Marichuela,Gran Yomasa,False,002529
+05,La Orquidea de Usme,Alfonso Lopez,False,002614
+05,La Reforma,Alfonso Lopez,False,002627
+05,La Regadera,,True,102808
+05,La Requilina,Ciudad Usme,False,002632
+05,La Requilina Rural,Ciudad Usme,True,102122
+05,La Requilina Rural II,Ciudad Usme,True,102604
+05,La Requilina Rural III,Ciudad Usme,True,102913
+05,La Union,,True,102115
+05,Las Margaritas,,True,102113
+05,Las Violetas,La Flora,False,002633
+05,Las Violetas Rural,,True,102118
+05,Liliana,La Flora,True,102211
+05,Los Andes,,True,102114
+05,Los Arrayanes,Ciudad Usme,True,102111 102401
+05,Los Olivares,Gran Yomasa,False,002604
+05,Los Soches,La Flora,False,001344
+05,Monteblanco,Comuneros,False,002536
+05,Nuevo San Andres,Gran Yomasa,False,002505
+05,Olarte,,True,102707
+05,Pepinitos,Ciudad Usme,True,102405
+05,Portal,Ciudad Usme,False,202604
+05,Portal Rural II,Ciudad Usme,True,102506
+05,Porvenir,Danubio,False,002589
+05,Puerta Al Llano I,Comuneros,False,002645
+05,Puerta Al Llano Rural,Alfonso Lopez,False,202511
+05,Puerta Al Llano de Usme,Alfonso Lopez,False,002618
+05,Salazar Usme,Gran Yomasa,False,002572
+05,San Benito,,True,102909
+05,San Felipe de Usme,Gran Yomasa,False,002621
+05,San Felipe de Usme Rural,Gran Yomasa,False,202404
+05,San Juan Bautista,Gran Yomasa,False,002555
+05,San Pedro Sur,La Flora,False,001337
+05,Santa Librada,Gran Yomasa,False,002526
+05,Santa Librada Norte,Gran Yomasa,False,002528
+05,Serranias,Comuneros,False,002542
+05,Serranias I,Comuneros,False,002576
+05,Tibaque II,,False,201309
+05,Tibaque Sur,La Flora,True,102407
+05,Tihuaque,La Flora,False,001340
+05,Tihuaque Rural,,True,101307
+05,Tocaimita Oriental,Ciudad Usme,False,202410
+05,Tocaimita Oriental I,Gran Yomasa,False,002622
+05,Tocaimita Sur,Ciudad Usme,True,102412
+05,Tunjuelito,Gran Yomasa,False,002593
+05,Tunjuelito Rural,Comuneros,True,104405
+05,Usminia,Comuneros,False,002538
+05,Villa Anita,Comuneros,False,002619
+05,Villa Diana,La Flora,False,001335
+05,Villa Israel,Comuneros,False,002594
+05,Yomasa Norte,Comuneros,False,002586
+05,Yomasa Norte Rural,Comuneros,True,102914
+06,Abraham Lincoln,Tunjuelito,False,002507
+06,Area Artilleria,Tunjuelito,False,002512
+06,El Carmen,Venecia,False,002407
+06,Escuela General Santander,Venecia,False,002405
+06,Fatima,Venecia,False,002408
+06,Isla del Sol,Venecia,False,002411
+06,Muzu,Venecia,False,002413
+06,Nuevo Muzu,Venecia,False,002409
+06,Parque el Tunal,Venecia,False,002410
+06,Samore,Venecia,False,002406
+06,San Benito,Tunjuelito,False,002509
+06,San Carlos,Tunjuelito,False,002501
+06,San Vicente Ferrer,Venecia,False,002402
+06,Tunal Oriental,Venecia,False,002401
+06,Tunjuelito,Tunjuelito,False,002508
+06,Venecia,Venecia,False,002404
+06,Venecia Occidental,Venecia,False,002403
+07,Andalucia II,Bosa Central,False,004553
+07,Antonia Santos,Bosa Central,False,004570
+07,Argelia II,Bosa Central,False,004583
+07,Betania,Bosa Occidental,False,004628
+07,Bosa,Bosa Central,False,004522
+07,Bosa 37,Tintal Sur,False,205325
+07,Bosa Nova,Bosa Occidental,False,004526
+07,Bosa Nova el Porvenir,Bosa Occidental,False,004580
+07,Brasil,Bosa Occidental,False,004622
+07,Brasilia,Bosa Occidental,False,004604
+07,Campo Verde,Tintal Sur,False,205322
+07,Canaveralejo,El Porvenir,False,004634
+07,Canaveralejo Rural,El Porvenir,False,205308
+07,Cañaveralejo I,El Porvenir,False,004645
+07,Cementerio Jardines Apogeo,Apogeo,False,004529
+07,Charles de Gaulle,Bosa Central,False,004574
+07,Chicala,Bosa Occidental,False,004605
+07,Chico Sur,Bosa Occidental,False,004595
+07,Ciudadela el Recreo,Tintal Sur,False,004573
+07,Ciudadela el Recreo II,Tintal Sur,False,004638
+07,El Corzo,El Porvenir,False,004631
+07,El Corzo I,El Porvenir,False,004643
+07,El Corzo II,El Porvenir,False,004646
+07,El Danubio Azul,Bosa Occidental,False,004588
+07,El Jardin,Bosa Central,False,004561
+07,El Portal del Brasil,Bosa Occidental,False,004591
+07,El Remanso,Tintal Sur,False,205320
+07,El Remanso I,Bosa Occidental,False,004625
+07,El Retazo,Bosa Central,False,004533
+07,Escocia,Bosa Occidental,False,004519 004579
+07,Gran Colombiano,Bosa Central,False,004539
+07,Gualoche,Bosa Central,False,004552
+07,Islandia,Bosa Central,False,004642
+07,Jimenez de Quesada,Bosa Central,False,004523
+07,Jimenez de Quesada II Sector,Bosa Central,False,004586
+07,Jose Antonio Galan,Bosa Central,False,004569
+07,Jose Maria Carbonel,Bosa Central,False,004550
+07,La Cabana,El Porvenir,False,004632
+07,La Estacion Bosa,Bosa Central,False,004521
+07,La Independencia,Bosa Occidental,False,004641
+07,La Libertad,Bosa Occidental,False,004593
+07,La Paz Bosa,Bosa Occidental,False,004520
+07,La Vega San Bernardino,Tintal Sur,False,004624
+07,Las Margaritas,El Porvenir,False,004637
+07,Los Laureles,Bosa Central,False,004575
+07,Los Sauces,Bosa Occidental,False,004587
+07,Nueva Granada Bosa,Bosa Central,False,004527
+07,Olarte,Apogeo,False,004538
+07,Osorio X,El Porvenir,True,105210
+07,Osorio X Urbano,El Porvenir,False,004616
+07,Osorio Xxiii,El Porvenir,True,105223
+07,Parcela el Porvenir,El Porvenir,False,004630
+07,Paso Ancho,Bosa Central,False,004528
+07,Remanso Urbano,Bosa Occidental,False,004602
+07,San Antonio,Bosa Occidental,False,004594
+07,San Bernardino I,Bosa Central,False,004597
+07,San Bernardino II,El Porvenir,False,004635
+07,San Bernardino IX,Tintal Sur,True,105324
+07,San Bernardino Potreritos,Bosa Occidental,False,004623
+07,San Bernardino X,Tintal Sur,True,105326
+07,San Bernardino XIX,Tintal Sur,False,205319
+07,San Bernardino XXII Urbano,Tintal Sur,False,004577
+07,San Bernardino XXV,Tintal Sur,True,105325
+07,San Bernardino XXV Urbano,Tintal Sur,False,004590
+07,San Bernardino Xviii,Tintal Sur,False,105318 205318
+07,San Diego-bosa,Bosa Central,False,004513
+07,San Martin,Bosa Occidental,False,004592
+07,San Pablo Bosa,Bosa Central,False,004524
+07,San Pedro,Bosa Occidental,False,004589
+07,Santa Fe Bosa,El Porvenir,False,004633
+07,Villa Anny I,Bosa Central,False,004598
+07,Villa Anny II,Bosa Central,False,004599
+07,Villa Emma,Tintal Sur,False,205316
+07,Villa del Rio,Apogeo,False,004546
+07,Villas del Progreso,Bosa Occidental,False,004567
+08,Alqueria la Fragua,Carvajal,False,004543
+08,Alqueria la Fragua II,Carvajal,False,004596
+08,Alqueria la Fragua Norte,Carvajal,False,004542
+08,Bavaria,Castilla,False,006504
+08,Boita,Timiza,False,004516
+08,Calandaima,Calandaima,False,004601
+08,Campo Hermoso,Patio Bonito,False,004558
+08,Casa Blanca Sur,Gran Britalia,False,004576
+08,Casablanca,Kennedy Central,False,004537
+08,Castilla,Castilla,False,006506
+08,Catalina,Timiza,False,004545
+08,Catalina II,Timiza,False,004540
+08,Chucua de la Vaca I,Corabastos,False,004621
+08,Chucua de la Vaca II,Corabastos,False,004620
+08,Chucua de la Vaca III,Corabastos,False,004619
+08,Ciudad Kennedy,Americas,False,004509
+08,Ciudad Kennedy Central,Kennedy Central,False,004511
+08,Ciudad Kennedy Norte,Kennedy Central,False,004514
+08,Ciudad Kennedy Occidental,Kennedy Central,False,004508
+08,Ciudad Kennedy Oriental,Kennedy Central,False,004510
+08,Ciudad Kennedy Sur,Kennedy Central,False,004507
+08,Ciudad Techo II,Castilla,False,006531
+08,Ciudad de Cali,Patio Bonito,False,004607
+08,Class,Gran Britalia,False,004535
+08,Cooperativa de Sub-oficiales,Bavaria,False,006501
+08,Corabastos,Corabastos,False,004547
+08,Corredor Ferreo del Sur,Carvajal,False,004572
+08,Dindalito,Patio Bonito,False,004612 004614
+08,Dintalito,Patio Bonito,False,004618
+08,El Carmelo,Gran Britalia,False,004559
+08,El Jazmin,Patio Bonito,False,004611 205209
+08,El Paraiso,Patio Bonito,False,004603
+08,El Paraiso Bosa,Patio Bonito,False,004541
+08,El Rubi,Timiza,False,004536
+08,El Tintal III,Tintal Norte,False,006533
+08,El Tintal IV,Tintal Norte,False,006534
+08,El Vergel Oriental,Castilla,False,006529
+08,Galan,Calandaima,False,004627
+08,Galan Rural,Calandaima,False,205221
+08,Gran Britalia,Gran Britalia,False,004557
+08,Gran Britalia I,Gran Britalia,False,004556
+08,Hipotecho,Americas,False,004501
+08,Hipotecho Occidental,Americas,False,004502
+08,Hipotecho Sur,Americas,False,004551
+08,Jacqueline,Timiza,False,004517
+08,Jorge Uribe Botero,Gran Britalia,False,004568
+08,La Campina,Carvajal,False,004506
+08,La Cecilia,Timiza,False,004532
+08,La Magdalena,Tintal Norte,False,006524
+08,La Magdalena I,Tintal Norte,False,205109
+08,La Magdalena Rural,Tintal Norte,True,105106
+08,La Pampa,Castilla,False,006511
+08,Las Acacias,Patio Bonito,False,004626
+08,Las Acacias Rural,Patio Bonito,False,205225
+08,Las Delicias,Carvajal,False,004544
+08,Las Dos Avenidas,Castilla,False,006508
+08,Las Margaritas,Las Margaritas,False,004316
+08,Llano Grande,Corabastos,False,004562
+08,Los Almendros,Patio Bonito,False,004609
+08,Lusitania,Bavaria,False,006509
+08,Mandalay,Americas,False,004531
+08,Maria Paz,Corabastos,False,006517
+08,Marsella,Bavaria,False,006502
+08,Nueva York,Carvajal,False,004549
+08,Nuevo Techo,Castilla,False,006507
+08,Osorio,Las Margaritas,False,205229
+08,Osorio II,Tintal Norte,True,105203
+08,Osorio III,Calandaima,False,006518
+08,Osorio IV,Calandaima,False,205227
+08,Osorio XII,Las Margaritas,False,004615
+08,Osorio XII Rural,Las Margaritas,True,105211
+08,Pastrana,Kennedy Central,False,004525
+08,Patio Bonito,Patio Bonito,False,004554
+08,Patio Bonito II,Patio Bonito,False,004555
+08,Patio Bonito III,Patio Bonito,False,004566
+08,Pio XII,Castilla,False,006505
+08,Provivienda,Carvajal,False,004504
+08,Provivienda Occidental,Patio Bonito,False,004505 004613
+08,Provivienda Oriental,Americas,False,004503
+08,Renania Urapanes,Timiza,False,004582
+08,Roma,Timiza,False,004534
+08,Santa Catalina,Timiza,False,004584
+08,Saucedal,Corabastos,False,004560
+08,Tairona,Patio Bonito,False,004564
+08,Techo,Kennedy Central,False,004548
+08,Timiza,Carvajal,False,004512
+08,Timiza A,Timiza,False,004518
+08,Timiza B,Timiza,False,004530
+08,Timiza C,Timiza,False,004581
+08,Tintala,Calandaima,False,006516
+08,Tintalito,Patio Bonito,False,004617
+08,Tocarema,Timiza,False,004565
+08,Tundama,Timiza,False,004515
+08,Valladolid,Castilla,False,006515
+08,Vereda el Tintal,Tintal Norte,False,205102
+08,Vereda el Tintal Rural,Tintal Norte,True,105105
+08,Vereda el Tintal Urbano,Tintal Norte,False,205101
+08,Vergel Occidental,Castilla,False,006514
+08,Villa Alsacia,Bavaria,False,006512
+08,Villa Alsacia II,Castilla,False,006510
+08,Villa Nelly III Sector,Corabastos,False,004578
+08,Vision de Oriente,Castilla,False,006503
+09,Aeropuerto el Dorado,Aeropuerto El Dorado,False,005624
+09,Atahualpa,Fontibon,False,006416
+09,Belen Fontibon,Fontibon,False,006409
+09,Bosque de Modelia,Modelia,False,006316
+09,Brisas Aldea Fontibon,Fontibon San Pablo,False,006414
+09,Capellania,Modelia,False,006302
+09,Centro Fontibon,Fontibon,False,006410
+09,Charco Rural,Fontibon San Pablo,True,105402
+09,Charco Urbano,Fontibon San Pablo,False,006411
+09,Ciudad Hayuelos,Granjas De Techo,False,006320
+09,El Carmen Fontibon,Fontibon,False,006408
+09,El Chanco I,Zona Franca,False,006525
+09,El Chanco II,Zona Franca,False,205401
+09,El Chanco III,Zona Franca,False,006535
+09,El Chanco Rural II,Zona Franca,True,105401
+09,El Chanco Rural III,Zona Franca,True,105403
+09,El Charco,Fontibon San Pablo,False,205402
+09,El Refugio,Fontibon San Pablo,False,006419
+09,El Tintal,Zona Franca,True,105104
+09,El Tintal Central,Granjas De Techo,False,006423
+09,El Tintal II,Zona Franca,False,006522
+09,El Vergel,Granjas De Techo,False,006528
+09,Ferrocaja Fontibon,Capellania,False,006405
+09,Franco,Granjas De Techo,False,006308
+09,Granjas de Techo,Granjas De Techo,False,006306
+09,Guadual Fontibon,Fontibon,False,006407
+09,Interindustrial,Granjas De Techo,False,006527
+09,Kasandra,Zona Franca,False,006532
+09,La Cabana Fontibon,Fontibon,False,006402
+09,La Esperanza Norte,Ciudad Salitre Occidental,False,006303
+09,La Esperanza Sur,Ciudad Salitre Occidental,False,006315
+09,La Giralda,Fontibon,False,006420
+09,La Laguna Fontibon,Fontibon,False,006415
+09,Las Navetas,Aeropuerto El Dorado,False,005672
+09,Modelia,Modelia,False,006311
+09,Modelia Occidental,Modelia,False,006312
+09,Montevideo,Granjas De Techo,False,006307
+09,Moravia,Zona Franca,False,006519
+09,Pueblo Viejo,Aeropuerto El Dorado,False,005673
+09,Puente Grande,Fontibon San Pablo,False,006418
+09,Puerta de Teja,Capellania,False,006404
+09,Sabana Grande,Zona Franca,False,006521
+09,Sabana Grande Rural,Zona Franca,True,105342
+09,Salitre Occidental,Ciudad Salitre Occidental,False,006313
+09,San Jose de Fontibon,Capellania,False,006403
+09,San Pablo Jerico,Fontibon San Pablo,False,006413
+09,San Pedro,Zona Franca,True,105103
+09,San Pedro de los Robles,Fontibon,False,006523
+09,Santa Cecilia,Modelia,False,006301
+09,Terminal de Transportes,Ciudad Salitre Occidental,False,006319
+09,Versalles Fontibon,Fontibon,False,006401
+09,Villa Carmenza,Fontibon,False,006417
+09,Villemar,Fontibon,False,006406
+09,Zona Franca,Zona Franca,False,006520
+10,Alamos,Garces Navas,False,005643
+10,Autopista Medellin,Minuto De Dios,False,005611
+10,Bellavista Occidental,Las Ferias,False,005503
+10,Bochica,Minuto De Dios,False,005632
+10,Bochica II,Bolivia,False,005644
+10,Bolivia,Bolivia,False,005622 005675
+10,Bolivia Oriental,Bolivia,False,005640
+10,Bonanza,Las Ferias,False,005406
+10,Bosque Popular,Las Ferias,False,005505
+10,Boyaca,Boyaca Real,False,005603
+10,Centro Engativa II,Engativa,False,005667
+10,Ciudad Bachue,Minuto De Dios,False,005630
+10,Ciudad Bachue I Etapa,Minuto De Dios,False,005631
+10,Ciudad Bachue II,Minuto De Dios,False,005682
+10,Ciudadela Colsubsidio,Bolivia,False,005650
+10,Dorado Industrial I,Garces Navas,False,206502
+10,El Cedro,Engativa,False,005629 005662
+10,El Cedro I,Engativa,False,206154
+10,El Cortijo,Bolivia,False,005634
+10,El Dorado,Bolivia,False,005664
+10,El Dorado Industrial,Garces Navas,False,005663
+10,El Dorado Rural,Bolivia,True,106303
+10,El Encanto,Santa Cecilia,False,005605
+10,El Gaco,Engativa,False,005669
+10,El Laurel,Las Ferias,False,005510
+10,El Madrigal,Garces Navas,False,005635
+10,El Minuto de Dios,Minuto De Dios,False,005601
+10,El Muelle,Engativa,False,005652
+10,El Pantano,Engativa,True,106201
+10,El Real,Santa Cecilia,False,005604
+10,Engativa Zona Urbana,Engativa,False,005636
+10,Engativa el Dorado,Garces Navas,True,106301
+10,Florencia,Boyaca Real,False,005620
+10,Florida Blanca,Boyaca Real,False,005621
+10,Garces Navas,Garces Navas,False,005627
+10,Garces Navas Oriental,Garces Navas,False,005628
+10,Garces Navas Sur,Garces Navas,False,005655
+10,Gran Granada,Garces Navas,False,005654
+10,Jardin Botanico,Jardin Botanico,False,005506
+10,La Cabana,Las Ferias,False,005508
+10,La Estrada,Las Ferias,False,005502
+10,La Estradita,Las Ferias,False,005504
+10,La Faena,Engativa,False,005666
+10,La Granja,Boyaca Real,False,005610
+10,La Riviera,Engativa,False,005670
+10,La Serena,Minuto De Dios,False,005613
+10,La Soledad Norte,Boyaca Real,False,005615
+10,Las Ferias,Las Ferias,False,005404
+10,Las Ferias Occidental,Las Ferias,False,005405
+10,Los Alamos,Alamos,False,005625 005626
+10,Los Angeles,Garces Navas,False,005623
+10,Los Cerezos,Minuto De Dios,False,005616
+10,Luis Carlos Galan,Minuto De Dios,False,005661
+10,Marandu,Engativa,False,005665
+10,Normandia,Santa Cecilia,False,005507
+10,Normandia Occidental,Santa Cecilia,False,005606
+10,Palo Blanco,Las Ferias,False,005501
+10,Paris,Boyaca Real,False,005619
+10,Paris Gaitan,Minuto De Dios,False,005612
+10,Primavera,Minuto De Dios,False,005617
+10,Quirigua I,Minuto De Dios,False,005683
+10,Quirigua II,Minuto De Dios,False,005684
+10,Quirigua Oriental,Minuto De Dios,False,005639
+10,Sabana del Dorado,Engativa,False,005657
+10,San Antonio Engativa,Engativa,False,005679
+10,San Antonio Urbano,Engativa,False,005660
+10,San Ignacio,Alamos,False,005607
+10,San Joaquin,Las Ferias,False,005509
+10,Santa Cecilia,Santa Cecilia,False,005638
+10,Santa Helenita,Boyaca Real,False,005608
+10,Santa Maria,Boyaca Real,False,005602
+10,Santa Monica,Garces Navas,False,005641
+10,Tabora,Boyaca Real,False,005609
+10,Villa Amalia,Garces Navas,False,005648
+10,Villa Gladys,Engativa,False,005637
+10,Villa Luz,Santa Cecilia,False,005614
+10,Villa Sagrario,Garces Navas,False,005658
+10,Villa del Mar,Engativa,False,005680
+10,Villas de Alcala,Garces Navas,False,005668
+10,Villas de Granada,Garces Navas,False,005647
+10,Villas de Granada I,Garces Navas,False,005649
+11,Almirante Colon,Niza,False,009218
+11,Altos de Chozica,Niza,False,009222
+11,Altos de Suba,Casa Blanca Suba,False,009260
+11,Andes Norte,La Floresta,False,009127
+11,Atenas,Casa Blanca Suba,False,009119
+11,Aures,El Rincon,False,009205
+11,Aures II,El Rincon,False,009206
+11,Barajas Norte,,True,107109
+11,Batan,La Alhambra,False,009118
+11,Berlin,Tibabuyes,False,009259
+11,Bilbao,Tibabuyes,False,009252
+11,Bilbao Rural,Tibabuyes,True,107904
+11,Bosques de San Jorge,Suba,False,009241
+11,Britalia,Britalia,False,009102
+11,Campanella,Suba,False,009219
+11,Canodromo,El Prado,False,009130
+11,Cantagallo,Britalia,False,009103
+11,Casa Blanca Suba I,Casa Blanca Suba,False,009258
+11,Casa Blanca Suba III,La Academia,False,207112
+11,Casablanca Suba,Casa Blanca Suba,False,009215 107102
+11,Casablanca Suba I,La Academia,True,107110
+11,Casablanca Suba II,,True,107111
+11,Casablanca Suba Otoño,La Academia,False,207110
+11,Casablanca Suba Urbano,Guaymaral,False,009136
+11,Casablanca Suba Urbano I,La Academia,False,009138
+11,Casablanca Suba Urbano II,,False,009139
+11,Chorillos,,False,237106
+11,Ciudad Hunza,El Rincon,False,009235
+11,Ciudad Jardin Norte,Niza,False,009108
+11,Club de los Lagartos,La Floresta,False,009121
+11,Conejera,,False,009142
+11,Costa Azul,El Rincon,False,009208
+11,Delmonte,Casa Blanca Suba,False,009246
+11,El Otoño,La Academia,False,207111
+11,El Otoño I,La Academia,False,009144
+11,El Pino,Suba,False,009213
+11,El Plan,Casa Blanca Suba,False,009128
+11,El Poa,El Rincon,False,009211
+11,El Rincon,El Rincon,False,009202
+11,El Rincon Norte,El Rincon,False,009204
+11,Escuela de Carabineros,Casa Blanca Suba,False,009132
+11,Estoril,La Alhambra,False,009126
+11,Gilmar,Britalia,False,009114
+11,Granada Norte,Britalia,False,009101
+11,Guaymaral,,True,107101
+11,Iberia,Niza,False,009115
+11,Iragua,Casa Blanca Suba,False,009247
+11,Julio Florez,La Floresta,False,005403
+11,La Candelaria,,False,009141
+11,La Carolina de Suba,Tibabuyes,False,009236
+11,La Chucua,El Rincon,False,009221
+11,La Gaitana,Tibabuyes,False,009216
+11,La Gaitana Oriental,Tibabuyes,False,009262
+11,La Lomita,,True,107112
+11,Lago de Suba,El Rincon,False,009220
+11,Las Flores,Suba,False,009210
+11,Las Mercedes I,Suba,False,009243
+11,Las Mercedes Suba,Suba,False,009239
+11,Las Mercedes Suba Rural,,True,107107
+11,Las Villas,Niza,False,009122
+11,Lech Walesa,El Rincon,False,009227
+11,Lisboa,Tibabuyes,False,009254
+11,Lombardia,El Rincon,False,009228
+11,Los Naranjos,El Rincon,False,009201
+11,Mazuren,El Prado,False,009110
+11,Mirandela,San Jose De Bavaria,False,009133
+11,Monaco,La Alhambra,False,009111
+11,Niza Norte,Niza,False,009123
+11,Niza Suba,Niza,False,009112
+11,Niza Sur,Niza,False,009109
+11,Nuestra Senora del Rosario,,False,009140
+11,Nueva Tibabuyes,Tibabuyes,False,009224
+11,Nueva Zelandia,San Jose De Bavaria,False,009120
+11,Pasadena,La Alhambra,False,009125
+11,Pinos de Lombardia,Suba,False,009245
+11,Portales del Norte,Britalia,False,009135
+11,Potosi,La Floresta,False,005401
+11,Potrerillo,El Rincon,False,009240
+11,Prado Pinzon,El Prado,False,009105
+11,Prado Veraniego,El Prado,False,009107
+11,Prado Veraniego Norte,Niza,False,009116
+11,Prado Veraniego Sur,El Prado,False,009117
+11,Puente Largo,La Alhambra,False,009124
+11,Puerta del Sol,El Rincon,False,009203
+11,Rincon Altamar,El Rincon,False,009266
+11,Rincon de Santa Ines,Suba,False,009217
+11,Rincon de Suba,El Rincon,False,009237
+11,Sabana de Tibabuyes,Tibabuyes,False,009232
+11,Sabana de Tibabuyes Norte,Tibabuyes,False,009234
+11,Salitre Suba,Suba,False,009226
+11,San Carlos de Suba,Tibabuyes,False,009251
+11,San Cayetano,El Rincon,False,009230
+11,San Jose V Sector,Britalia,False,009134
+11,San Jose de Bavaria,San Jose De Bavaria,False,009113
+11,San Jose del Prado,El Prado,False,009106
+11,San Pedro,Tibabuyes,False,009253
+11,San Pedro Rural,Tibabuyes,True,107114
+11,Santa Cecilia,Tibabuyes,False,009256
+11,Santa Cecilia de Suba I,Tibabuyes,False,009268
+11,Santa Cecilia de Suba I Rural,Tibabuyes,True,107113
+11,Santa Cecilia de Suba II,Tibabuyes,False,207801
+11,Santa Helena,El Prado,False,009131
+11,Santa Rita de Suba,Tibabuyes,False,009255
+11,Santa Rosa,La Floresta,False,005402
+11,Santa Teresa de Suba,El Rincon,False,009238
+11,Suba Cerros,Suba,False,009231
+11,Suba Urbano,Suba,False,009212
+11,Tibabuyes,Tibabuyes,False,009233 009257
+11,Tibabuyes II,Tibabuyes,False,009248
+11,Tibabuyes II Rural,Tibabuyes,True,107906
+11,Tibabuyes Occidental,Tibabuyes,False,009250
+11,Tibabuyes Universal,Tibabuyes,False,009225
+11,Toscana,Tibabuyes,False,009229
+11,Ttes de Colombia,El Rincon,False,009223
+11,Tuna,Tibabuyes,False,009261
+11,Tuna Alta,Suba,False,009214
+11,Tuna Baja,Suba,False,009242
+11,Tuna Rural,,True,107106
+11,Vereda Suba Cerros II,Casa Blanca Suba,False,009265
+11,Vereda Suba Naranjos,Niza,False,009249
+11,Victoria Norte,El Prado,False,009104
+11,Villa Alcazar,El Rincon,False,009263
+11,Villa Elisa,El Rincon,False,009207
+11,Villa Hermosa,Suba,False,009244
+11,Villa Maria,El Rincon,False,009209
+11,Villa Maria I,El Rincon,False,009267
+11,Villa del Prado,San Jose De Bavaria,False,009129
+12,Alcazares,Los Alcazares,False,007302
+12,Alcazares Norte,Los Alcazares,False,007404
+12,Baquero,Los Alcazares,False,007306
+12,Benjamin Herrera,Los Alcazares,False,007309
+12,Colombia,Los Alcazares,False,007303
+12,Concepcion Norte,Los Alcazares,False,007304
+12,Doce de Octubre,Doce De Octubre,False,005202
+12,El Rosario,Parque Salitre,False,005104
+12,Entrerios,Los Andes,False,005306
+12,Escuela Militar,Los Andes,False,005310
+12,Jorge Eliecer Gaitan,Doce De Octubre,False,005201
+12,Jose Joaquin Vargas,Doce De Octubre,False,005101
+12,Juan Xxiii,Los Alcazares,False,007402
+12,La Aurora,Los Alcazares,False,007407
+12,La Castellana,Los Andes,False,005304
+12,La Esperanza,Los Alcazares,False,007305
+12,La Libertad,Doce De Octubre,False,005206
+12,La Merced Norte,Los Alcazares,False,007301
+12,La Patria,Los Andes,False,005305
+12,La Paz,Los Alcazares,False,007310
+12,Los Andes,Los Andes,False,005307
+12,Metropolis,Doce De Octubre,False,005207
+12,Muequeta,Los Alcazares,False,007307
+12,Once de Noviembre,Los Alcazares,False,007405
+12,Parque Distrital Salitre,Parque Salitre,False,005112
+12,Parque Popular Salitre,Parque Salitre,False,005115
+12,Polo Club,Los Alcazares,False,007401
+12,Popular Modelo,Doce De Octubre,False,005102
+12,Quinta Mutis,Los Alcazares,False,007308
+12,Rafael Uribe,Los Alcazares,False,007312
+12,Rionegro,Los Andes,False,005308
+12,San Felipe,Los Alcazares,False,007403
+12,San Fernando,Doce De Octubre,False,005203
+12,San Fernando Occidental,Doce De Octubre,False,005204
+12,San Miguel,Doce De Octubre,False,005103
+12,Santa Sofia,Los Alcazares,False,007406
+12,Siete de Agosto,Los Alcazares,False,007311
+12,Simon Bolivar,Doce De Octubre,False,005205
+13,Acevedo Tejada,Quinta Paredes,False,005107
+13,Alfonso Lopez,Galerias,False,007209
+13,Armenia,Teusaquillo,False,007105
+13,Banco Central,Galerias,False,007208
+13,Belalcazar,Galerias,False,007206
+13,Campin,Galerias,False,007201
+13,Campin Occidental,La Esmeralda,False,005105
+13,Campo Eucaristico,Parque Simon Bolivar - Can,False,005114
+13,Centro Administrativo Occ.,Parque Simon Bolivar - Can,False,005109
+13,Centro Narino,Quinta Paredes,False,006210
+13,Chapinero Occidental,Galerias,False,007203
+13,Ciudad Salitre Nor-oriental,Ciudad Salitre Oriental,False,006216
+13,Ciudad Salitre Sur-oriental,Ciudad Salitre Oriental,False,006217
+13,Ciudad Universitaria,Parque Simon Bolivar - Can,False,005108
+13,El Recuerdo,Quinta Paredes,False,006201
+13,El Salitre,Parque Simon Bolivar - Can,False,005110
+13,Estrella,Teusaquillo,False,007106
+13,Galerias,Galerias,False,007207
+13,Gran America,Quinta Paredes,False,006202
+13,La Esmeralda,La Esmeralda,False,005111
+13,La Magdalena,Teusaquillo,False,007103
+13,La Soledad,Teusaquillo,False,007101
+13,Las Americas,Teusaquillo,False,007107
+13,Nicolas de Federman,La Esmeralda,False,005106
+13,Pablo VI Norte,Parque Simon Bolivar - Can,False,005116
+13,Palermo,Teusaquillo,False,007205
+13,Paulo VI,La Esmeralda,False,005113
+13,Quesada,Galerias,False,007204
+13,Quinta Paredes,Quinta Paredes,False,006209
+13,Rafael Nunez,La Esmeralda,False,005117
+13,San Luis,Galerias,False,007202
+13,Santa Teresita,Teusaquillo,False,007102
+13,Teusaquillo,Teusaquillo,False,007104
+14,Colseguros,La Sabana,False,006109
+14,Eduardo Santos,Santa Isabel,False,004105
+14,El Liston,La Sabana,False,006106
+14,El Progreso,Santa Isabel,False,004111
+14,El Vergel,Santa Isabel,False,004106
+14,Florida,La Sabana,False,006101
+14,La Estanzuela,La Sabana,False,004104
+14,La Favorita,La Sabana,False,006104
+14,La Pepita,La Sabana,False,004110
+14,La Sabana,La Sabana,False,004102
+14,Paloquemao,La Sabana,False,006107
+14,Ricaurte,La Sabana,False,004101
+14,Samper Mendoza,La Sabana,False,006108
+14,San Victorino,La Sabana,False,006105
+14,Santa Fe,La Sabana,False,006103
+14,Santa Isabel,Santa Isabel,False,004108
+14,Santa Isabel Sur,Santa Isabel,False,004107
+14,Usatama,La Sabana,False,006110
+14,Veraguas,Santa Isabel,False,004109
+14,Voto Nacional,La Sabana,False,004103
+15,Caracas,Ciudad Jardin,False,001203
+15,Ciudad Berna,Ciudad Jardin,False,001202
+15,Ciudad Jardin Sur,Ciudad Jardin,False,001204
+15,Eduardo Frey,Restrepo,False,002301
+15,La Fragua,Restrepo,False,002107
+15,La Fraguita,Restrepo,False,002101
+15,La Hortua,Ciudad Jardin,False,001208
+15,Policarpa,Ciudad Jardin,False,001211
+15,Restrepo,Restrepo,False,002103
+15,Restrepo Occidental,Restrepo,False,002104
+15,San Antonio,Restrepo,False,002102
+15,Santander,Restrepo,False,002105
+15,Santander Sur,Restrepo,False,002302
+15,Sena,Restrepo,False,002106
+15,Sevilla,Ciudad Jardin,False,001201
+15,Villa Mayor Oriental,Restrepo,False,002309
+16,Alcala,Muzu,False,004407
+16,Alqueria,Muzu,False,004409
+16,Autopista Muzu,Muzu,False,004403
+16,Autopista Muzu Oriental,Muzu,False,004413
+16,Autopista Sur,Muzu,False,004404
+16,Barcelona,San Rafael,False,004303
+16,Batallon Caldas,Puente Aranda,False,006207
+16,Bochica,Ciudad Montes,False,004211
+16,Centro Industrial,Puente Aranda,False,006218
+16,Colon,San Rafael,False,004308
+16,Comuneros,Ciudad Montes,False,004202
+16,Cundinamarca,Zona Industrial,False,006211
+16,El Ejido,Zona Industrial,False,006206
+16,Estacion Central,Zona Industrial,False,006204
+16,Galan,San Rafael,False,004304
+16,Gorgonzola,Zona Industrial,False,004207
+16,Industrial Centenario,Zona Industrial,False,006205
+16,Jorge Gaitan Cortes,Ciudad Montes,False,004210
+16,La Asuncion,Ciudad Montes,False,004203
+16,La Camelia,Ciudad Montes,False,004309
+16,La Camelia II,San Rafael,False,004317
+16,La Florida Occidental,Zona Industrial,False,006203
+16,La Pradera,San Rafael,False,004305
+16,La Trinidad,San Rafael,False,004306
+16,Los Ejidos,Zona Industrial,False,004208
+16,Montes,Ciudad Montes,False,004204
+16,Ortezal,Puente Aranda,False,006208
+16,Ospina Perez,Muzu,False,004406
+16,Ospina Perez Sur,Muzu,False,004405
+16,Pensilvania,Zona Industrial,False,004201
+16,Primavera Occidental,Ciudad Montes,False,004205
+16,Provivienda Norte,San Rafael,False,004310
+16,Puente Aranda,Puente Aranda,False,006215
+16,Remanso,Ciudad Montes,False,004402
+16,Remanso Sur,Ciudad Montes,False,004412
+16,Salazar Gomez,Puente Aranda,False,006212
+16,San Eusebio,Ciudad Montes,False,004401
+16,San Francisco,San Rafael,False,004206
+16,San Gabriel,San Rafael,False,004307
+16,San Rafael,San Rafael,False,004302
+16,San Rafael Industrial,San Rafael,False,004301
+16,Santa Matilde,Ciudad Montes,False,004209
+16,Tejar,Muzu,False,004408
+16,Tibana,Ciudad Montes,False,004212
+17,Belen,La Candelaria,False,003204
+17,Centro Administrativo,La Candelaria,False,003106
+17,Egipto,La Candelaria,False,003105
+17,La Catedral,La Candelaria,False,003110
+17,La Concordia,La Candelaria,False,003104
+17,Las Aguas,La Candelaria,False,003103
+17,Parque Nacional Urbano,La Candelaria,False,008114
+17,Santa Barbara,La Candelaria,False,003203
+18,Arboleda Sur,Marruecos,False,001423
+18,Arrayanes VI,Diana Turbay,False,002637
+18,Bravo Paez,Quiroga,False,002306
+18,Callejon Santa Barbara,Marruecos,False,001419
+18,Carmen del Sol,Marruecos,False,001434
+18,Centenario,Quiroga,False,002303
+18,Cerros de Oriente,Marruecos,False,001428
+18,Claret,Quiroga,False,002308
+18,Diana Turbay,Diana Turbay,False,001421
+18,Diana Turbay Arrayanes,Diana Turbay,False,001422
+18,Diana Turbay Cultivos,Diana Turbay,False,001432
+18,El Playon,Marruecos,False,001420
+18,Granjas San Pablo,Marco Fidel Suarez,False,001412
+18,Granjas de Santa Sofia,Marco Fidel Suarez,False,001425
+18,Guiparma,Marruecos,False,001429
+18,Gustavo Restrepo,San Jose,False,001402
+18,Hospital San Carlos,San Jose,False,001403
+18,Ingles,Quiroga,False,002307
+18,La Paz,Diana Turbay,False,002566
+18,La Picota,Marruecos,False,002511
+18,La Picota Oriental,Diana Turbay,False,002510
+18,La Resurreccion,Marco Fidel Suarez,False,001413
+18,La Resurreccion I,Marco Fidel Suarez,False,001431
+18,Libertador,Quiroga,False,002305
+18,Los Arrayanes II,Diana Turbay,False,001435
+18,Los Molinos,Marruecos,False,001417
+18,Marco Fidel Suarez,Marco Fidel Suarez,False,001410
+18,Marco Fidel Suarez I,Marruecos,False,001415
+18,Marruecos,Marruecos,False,001418
+18,Molinos del Sur,Marruecos,False,001414
+18,Murillo Toro,Quiroga,False,002310
+18,Olaya,Quiroga,False,002201
+18,Palermo Sur,Diana Turbay,False,002535
+18,Puerto Rico,Marruecos,False,001427
+18,Quiroga,Quiroga,False,002202
+18,Quiroga Central,Quiroga,False,002203
+18,Quiroga I,Quiroga,False,002209
+18,Quiroga Sur,Quiroga,False,002204
+18,San Agustin,Diana Turbay,False,001416
+18,San Jorge Sur,Marco Fidel Suarez,False,001411
+18,San Jose Sur,San Jose,False,001401
+18,San Luis,San Jose,False,001426
+18,Santa Lucia,Quiroga,False,002205
+18,Santiago Perez,Quiroga,False,002304
+18,Sosiego Sur,San Jose,False,001404
+18,Villa Mayor,Quiroga,False,002311
+19,Arabia,El Tesoro,False,002578
+19,Arabia I,,False,204127
+19,Arabia II,,False,204130
+19,Arborizadora Alta,Jerusalem,False,002568 002569 002573
+19,Arborizadora Alta I,Jerusalem,False,002460
+19,Arborizadora Alta II,Jerusalem,False,002461
+19,Arborizadora Baja,Arborizadora,False,002432
+19,Atlanta,Arborizadora,False,002422
+19,Barlovento,Ismael Perdomo,False,002417
+19,Bella Flor,Lucero,False,002580
+19,Bella Flor Rural,Lucero,True,104305
+19,Bella Flor Sur,Lucero,False,002582 104107
+19,Bella Flor Sur Rural,Lucero,True,104134
+19,Bellavista,Jerusalem,False,002436
+19,Bellavista Lucero Alto,Lucero,False,002560
+19,Brazuelos Occidental,Monte Blanco,False,002591
+19,Brazuelos Occidental Rural,Monte Blanco,True,104130
+19,Brisas del Volador,Lucero,False,002587
+19,Candelaria la Nueva,San Francisco,False,002531
+19,Caracoli,Ismael Perdomo,False,002445
+19,Casa de Teja,El Tesoro,False,002534
+19,Cedritos del Sur,El Tesoro,False,002574
+19,Central de Mezclas,El Mochuelo,False,002562
+19,Cerro Colorado,Jerusalem,False,002575
+19,Ciudad Bolivar,Jerusalem,False,002453
+19,Ciudad Bolivar Rural I,,True,104119
+19,Ciudad Bolivar Rural III,,True,104118
+19,Compartir,Lucero,False,002504
+19,Cordillera del Sur,Lucero,False,002561
+19,El Chircal Sur,Arborizadora,False,002435
+19,El Ensueno,Ismael Perdomo,False,002416
+19,El Minuto de Maria,El Tesoro,False,002564
+19,El Mirador,Lucero,False,002570
+19,El Mirador II,,False,204107
+19,El Mirador de la Estancia,Ismael Perdomo,False,002447
+19,El Mochuelo,El Tesoro,False,002584
+19,El Mochuelo Alto Rural,Monte Blanco,True,104306
+19,El Mochuelo II,,True,104129
+19,El Mochuelo II Norte,,False,204129
+19,El Mochuelo II Rural,Monte Blanco,True,104136
+19,El Mochuelo II Urbano,El Mochuelo,False,002598
+19,El Mochuelo III,,True,104128
+19,El Mochuelo III Rural,Monte Blanco,True,104133
+19,El Mochuelo Oriental,El Mochuelo,False,002522
+19,El Mochuelo Urbano,El Tesoro,False,002585
+19,El Mochuelo V,El Tesoro,True,002646
+19,El Mochuelo VI,,True,104137
+19,El Penon del Cortijo,Ismael Perdomo,False,002433
+19,El Satelite,San Francisco,False,002545
+19,El Tesoro,El Tesoro,False,002547
+19,Espino,Ismael Perdomo,False,002423
+19,Espino I,Ismael Perdomo,False,002449
+19,Estrella del Sur,Lucero,False,002540
+19,Galicia,Ismael Perdomo,False,002427
+19,Gibraltar Sur,Lucero,False,002554
+19,Guadalupe,Arborizadora,False,004563
+19,Ismael Perdomo,Ismael Perdomo,False,002414
+19,Jerusalen,Jerusalem,False,002434
+19,Juan Jose Rondon,San Francisco,False,002557
+19,Juan Pablo II,Lucero,False,002552
+19,La Alameda,Lucero,False,002523
+19,La Coruna,Arborizadora,False,002420
+19,La Estancia,Ismael Perdomo,False,002418
+19,La Pradera,Jerusalem,False,002437
+19,La Primavera I,Ismael Perdomo,False,002443
+19,La Torre,Lucero,False,002581
+19,La Valvanera,Ismael Perdomo,False,002455
+19,Lagunitas,,False,204304
+19,Lagunitas Urbano,Monte Blanco,False,002595
+19,Las Acacias,San Francisco,False,002513
+19,Las Brisas,Jerusalem,False,002430
+19,Las Manas,Jerusalem,False,002520
+19,Las Mercedes,,True,104108
+19,Los Alpes Sur,Lucero,False,002559
+19,Los Laureles II,San Francisco,False,002544
+19,Los Tres Reyes,Ismael Perdomo,False,002446
+19,Los Tres Reyes I,Ismael Perdomo,False,002441
+19,Lucero Alto,Lucero,False,002521
+19,Lucero del Sur,Lucero,False,002517
+19,Madelena,Arborizadora,False,002415
+19,Maria Cano,Ismael Perdomo,False,002429
+19,Meissen,Lucero,False,002514
+19,Mexico,Lucero,False,002516
+19,Millan,San Francisco,False,002502
+19,Mochuelo Alto Rural,,True,104131
+19,Mochuelo Alto Urbano,,False,234131
+19,Mochuelo V,,False,204132
+19,Naciones Unidas,Lucero,False,002546
+19,Nueva Esperanza,,False,204106
+19,Paraiso Quiba,Lucero,False,002565
+19,Pasquilla,,True,104104
+19,Pasquilla Urbana,,False,234104
+19,Pasquillita,,True,104102
+19,Perdomo Alto,Ismael Perdomo,False,002448 002450
+19,Potosi,Jerusalem,False,002431
+19,Primavera II,Ismael Perdomo,False,002428
+19,Quiba,El Tesoro,False,002530
+19,Quiba Alto,,True,104114
+19,Quiba Bajo,,True,104110
+19,Quiba Bajo I,,False,204108
+19,Quiba Bajo II,,False,204109
+19,Quiba Bajo III,,False,204110
+19,Quiba Bajo IV,,False,204111
+19,Quiba Bajo Urbano,,False,234110
+19,Quiba Bajo V,,False,204119
+19,Quiba I,El Tesoro,False,002456
+19,Quiba Rural,,False,204128
+19,Quiba Urbano,El Tesoro,False,002583
+19,Quintas del Sur,Lucero,False,002532
+19,Rafael Escamilla,Arborizadora,False,002421
+19,Rincon de Galicia,Ismael Perdomo,False,002424
+19,Rincon de la Valvanera,Ismael Perdomo,False,002419
+19,Ronda,San Francisco,False,002518
+19,San Antonio del Mirador,Ismael Perdomo,False,002451
+19,San Francisco,San Francisco,False,002515
+19,San Rafael,Lucero,False,002539
+19,Santa Barbara,,True,104113
+19,Santa Rosa,,True,104112
+19,Santa Viviana,Ismael Perdomo,False,002442
+19,Santo Domingo,Ismael Perdomo,False,002426
+19,Sierra Morena,Ismael Perdomo,False,002438 002439 002440
+19,Sierra Morena II,Ismael Perdomo,False,002444
+19,Sotavento,El Tesoro,False,002533
+19,Sumapaz,Lucero,False,002553
+19,Verona,Jerusalem,False,002412
+19,Villa Candelaria,Jerusalem,False,002579
+19,Villa Gloria,Lucero,False,002549
+19,Villas el Diamante,Lucero,False,002558
+20,Betania,,False,103201 233201
+20,Capitolio,,True,109112
+20,Chorreras,,True,109107
+20,Concepcion,,True,109110
+20,El Itsmo,,True,103202
+20,El Tabaco,,True,103203
+20,El Toldo,,True,109101
+20,La Union,,True,109106
+20,La Union Urbano,,False,239106
+20,Laguna Verde,,True,103204
+20,Lagunitas,,True,109113
+20,Las Animas,,True,103104
+20,Las Auras,,True,103105
+20,Las Palmas,,True,103107
+20,Las Sopas,,True,103109
+20,Las Vegas,,True,109103
+20,Los Rios,,True,103108
+20,Nazareth,,True,103106
+20,Nazareth Urbano,,False,233106
+20,Nueva Granada,,False,109116 239116
+20,Penalisa,,True,103206
+20,Raizal,,True,103205
+20,San Antonio,,True,109102
+20,San Jose,,True,109111
+20,San Juan,,True,109104
+20,San Juan Urbano,,False,239104
+20,Santa Rosa Alta,,True,103101
+20,Santa Rosa Baja,,True,103103
+20,Santo Domingo,,True,109105
+20,Taquecitos,,True,103102
+20,Tunal Alto,,True,109109
+20,Tunal Bajo,,True,109114

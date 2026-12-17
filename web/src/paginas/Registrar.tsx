@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import SelectorPuesto from '../componentes/SelectorPuesto';
+import SelectorBarrio from '../componentes/SelectorBarrio';
 import { useSesion } from '../lib/sesion';
 import {
   AVISO_TEXTO, ESTADOS_UBICACION, SEXOS,
-  type Lider, type NuevaPersona, type Localidad, type Puesto, type ResultadoRegistro, type Sexo, type Sugerencia,
+  type Barrio, type Lider, type NuevaPersona, type Localidad, type Puesto, type ResultadoRegistro, type Sexo, type Sugerencia,
 } from '../lib/tipos';
 import { edadDesde, mensajeError, soloDigitos } from '../lib/utilidades';
 import { esSinSenal, guardarSinSenal } from '../lib/cola';
@@ -26,6 +27,7 @@ export default function Registrar() {
   const [fecha, setFecha] = useState('');
   const [edad, setEdad] = useState('');
   const [telefono, setTelefono] = useState('');
+  const [barrio, setBarrio] = useState<Barrio | null>(null);
   const sabeDonde = true; // el lugar de votación es obligatorio
   const [localidadId, setLocalidadId] = useState<number | null>(null);
   const [puesto, setPuesto] = useState<Puesto | null>(null);
@@ -119,11 +121,12 @@ export default function Registrar() {
         puestoReportado: sabeDonde && otro ? puestoReportado.trim() || null : null,
         direccionReportada: sabeDonde && otro ? direccionReportada.trim() || null : null,
         mesa: sabeDonde && mesa ? Number(mesa) : null,
+        barrioId: barrio?.id ?? null,
       };
       const r = await api.registrarPersona(ultimo.current);
       setResultado({ ...r, nombre: `${nombres.trim()} ${apellidos.trim()}`.trim() });
       // Se conservan líder y localidad para registrar al siguiente más rápido
-      setCedula(''); setNombres(''); setApellidos(''); setSexo(''); setFecha(''); setEdad(''); setTelefono('');
+      setCedula(''); setNombres(''); setApellidos(''); setSexo(''); setFecha(''); setEdad(''); setTelefono(''); setBarrio(null);
       setPuesto(null); setOtro(false); setPuestoReportado(''); setDireccionReportada(''); setMesa(''); setConsentimiento(false);
       setErrores({}); setIntentado(false);
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -133,7 +136,7 @@ export default function Registrar() {
         // Sin internet: se guarda en el celular y se envía después
         guardarSinSenal(ultimo.current!, sesionReal!.usuarioId);
         setResultado({ ubicacion_estado: 'sin_dato', puesto: null, nombre: `${nombres.trim()} ${apellidos.trim()}`.trim(), guardadoSinSenal: true });
-        setCedula(''); setNombres(''); setApellidos(''); setSexo(''); setFecha(''); setEdad(''); setTelefono('');
+        setCedula(''); setNombres(''); setApellidos(''); setSexo(''); setFecha(''); setEdad(''); setTelefono(''); setBarrio(null);
         setPuesto(null); setOtro(false); setPuestoReportado(''); setDireccionReportada(''); setMesa(''); setConsentimiento(false);
         setErrores({}); setIntentado(false);
         window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -226,6 +229,7 @@ export default function Registrar() {
                 <input type="tel" inputMode="tel" autoComplete="off" value={telefono} onChange={(e) => setTelefono(e.target.value)} aria-invalid={!!errores.telefono} />
                 {err('telefono')}
               </label>
+              <SelectorBarrio localidades={localidades} elegido={barrio} onElegir={setBarrio} />
             </div>
           </fieldset>
 

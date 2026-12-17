@@ -59,21 +59,26 @@ async function leerDescarga(page, accion) {
 const navegador = await chromium.launch();
 const erroresConsola = [];
 let pasos = 0;
+let paginaActual = null;  // para la captura cuando un paso falla
 async function paso(nombre, fn) {
   try {
     await fn();
     pasos++;
     console.log(`  ✓ ${nombre}`);
   } catch (e) {
+    if (process.env.DEPURAR) console.error(e);
     console.error(`  ✗ ${nombre}\n    ${e.message.split('\n').slice(0, 4).join('\n    ')}`);
     if (process.env.GITHUB_ACTIONS) console.log(`::error title=${nombre}::${e.message.split('\n').slice(0, 6).join(' | ').replace(/\x1b\[[0-9;]*m/g, '')}`);
     process.exitCode = 1;
+    const archivo = `falla-${nombre.normalize('NFD').replace(/[^\w]+/g, '-').slice(0, 50)}.png`;
+    await paginaActual?.screenshot({ path: join(capturas, archivo), fullPage: true }).catch(() => {});
   }
 }
 
 async function sesion(rol, viewport, encabezado = /Hola/) {
   const ctx = await navegador.newContext({ viewport, locale: 'es-CO' });
   const page = await ctx.newPage();
+  paginaActual = page;
   // Menú con todas las secciones abiertas (para administrador y coordinador arrancan cerradas)
   await page.addInitScript(() => {
     try { if (!localStorage.getItem('menu-estado')) localStorage.setItem('menu-estado', JSON.stringify({ Simpatizantes: true, 'Movilización': true, Resultados: true, 'Organización': true, Cuenta: true })); } catch { /* */ }
@@ -145,6 +150,10 @@ console.log('Líder (móvil)');
     await page.getByRole('button', { name: 'Femenino' }).click();
     await page.getByRole('button', { name: 'Solo la edad' }).click();
     await page.getByLabel('Edad en años').fill('34');
+    // Barrio donde vive: lista oficial, se busca escribiendo
+    await page.getByPlaceholder('Escribe el nombre del barrio…').fill('cedri');
+    await page.getByRole('option', { name: /^Cedritos.*Usaquén/ }).click();
+    await page.locator('.elegido', { hasText: 'Cedritos' }).waitFor();
     await page.getByLabel('Localidad').selectOption({ label: 'Usaquén' });
     await page.getByPlaceholder('Busca por nombre o dirección…').fill('servita');
     await page.getByRole('option', { name: /SERVITA/ }).click();
@@ -160,6 +169,7 @@ console.log('Líder (móvil)');
     await page.getByText('quedó registrada').waitFor();
     await page.getByText('Lugar de votación confirmado: SERVITA').waitFor();
     assert.equal(await page.getByLabel('Cédula').inputValue(), '', 'el formulario se limpia');
+    assert.equal(await page.locator('.elegido', { hasText: 'Cedritos' }).count(), 0, 'el barrio se limpia');
     assert.equal(await page.getByLabel('Localidad').inputValue() !== '', true, 'conserva la localidad');
     await page.screenshot({ path: join(capturas, '04-registro-ok.png') });
   });
@@ -476,10 +486,20 @@ console.log('Candidato (móvil)');
     const mujeres = await total();
     assert.ok(mujeres > 0 && mujeres < todos, `${mujeres} < ${todos}`);
     await page.getByLabel('Localidad').selectOption({ label: 'Kennedy' });
-    await page.getByRole('heading', { name: 'Localidad elegida' }).waitFor();
-    assert.equal(await page.locator('.tarjeta', { has: page.getByRole('heading', { name: 'Localidad elegida' }) }).locator('.barra-h').count(), 1);
-    assert.ok(await total() < mujeres);
+    await page.getByRole('heading', { name: 'Simpatizantes por UPZ' }).waitFor();
+    const barrasUpz = await page.locator('.tarjeta', { has: page.getByRole('heading', { name: 'Simpatizantes por UPZ' }) }).locator('.barra-h').count();
+    assert.ok(barrasUpz > 1, `barras UPZ: ${barrasUpz}`);
+    const tarjetaBarrios = page.locator('.tarjeta', { has: page.getByRole('heading', { name: /Barrios con más simpatizantes/ }) });
+    assert.ok(await tarjetaBarrios.locator('.barra-h').count() > 1, 'barrios de Kennedy');
+    const enKennedy = await total();
+    assert.ok(enKennedy < mujeres, `${enKennedy} < ${mujeres}`);
     await page.screenshot({ path: join(capturas, '21-candidato-filtros.png'), fullPage: true });
+    // UPZ: solo las de la localidad elegida, y reduce las cifras
+    const opciones = await page.locator('label.campo', { hasText: 'UPZ' }).locator('select').locator('option').allTextContents();
+    assert.ok(opciones.includes('Kennedy Central') && !opciones.includes('Usaquen'), `opciones: ${JSON.stringify(opciones)}`);
+    await page.locator('label.campo', { hasText: 'UPZ' }).locator('select').selectOption({ label: 'Kennedy Central' });
+    await page.waitForFunction((n) => Number(document.querySelector('.cifra-tarjeta .valor').textContent.replace(/\D/g, '')) < n, enKennedy);
+    await page.screenshot({ path: join(capturas, '21b-candidato-upz.png'), fullPage: true });
     await page.getByRole('button', { name: 'Quitar filtros' }).click();
     assert.equal(await total(), todos);
   });
@@ -855,6 +875,17 @@ console.log('Campaña: seguimiento, Día D, testigos y alertas');
     await page.getByRole('link', { name: 'Testigos' }).click();
     await page.getByRole('heading', { name: 'Testigos electorales' }).waitFor();
     await page.locator('.cifra-tarjeta', { hasText: 'mesas sin testigo' }).locator('text=/^[1-9]/').first().waitFor();
+    // Mesas con más inscritos: ordenadas de mayor a menor
+    const plegable = page.locator('details', { has: page.locator('summary', { hasText: 'Mesas con más inscritos' }) });
+    await plegable.locator('.cuenta').waitFor();  // ya cargaron las mesas
+    await plegable.locator('summary').click();
+    const celdas = plegable.locator('tbody tr td:nth-child(3)');
+    await celdas.first().waitFor({ timeout: 10000 }).catch(async (e) => {
+      const abierto = await plegable.evaluate((d) => d.open);
+      throw new Error(`${e.message.split('\n')[0]} | abierto=${abierto} | ${(await plegable.innerText()).slice(0, 200)}`);
+    });
+    const inscritos = (await celdas.allTextContents()).map(Number);
+    assert.ok(inscritos.length > 0 && inscritos.every((n, i) => i === 0 || n <= inscritos[i - 1]), inscritos.join(','));
     await page.screenshot({ path: join(capturas, '42-testigos.png'), fullPage: true });
   });
   await paso('eventos: crear con QR y ver asistentes', async () => {

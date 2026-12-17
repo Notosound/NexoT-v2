@@ -5,7 +5,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useSesion } from '../lib/sesion';
-import type { Demografia, Localidad, LocalidadE14, PuestoCenso, Tendencia } from '../lib/tipos';
+import type { Demografia, FilaBarrio, Localidad, LocalidadE14, PuestoCenso, Tendencia } from '../lib/tipos';
 import { CalendarDays, MapPin, Users, UserRound, Vote } from 'lucide-react';
 import { useEnVivo } from '../lib/enVivo';
 import EnVivo from '../componentes/EnVivo';
@@ -40,17 +40,21 @@ export default function Tablero() {
   const [puestos, setPuestos] = useState<PuestoCenso[]>([]);
   const [localidades, setLocalidades] = useState<Localidad[]>([]);
   const [tendencia, setTendencia] = useState<Tendencia[]>([]);
+  const [barrios, setBarrios] = useState<FilaBarrio[]>([]);
   const [, setActualizado] = useState<Date | null>(null);
   const [e14, setE14] = useState<{ nombre: string; localidades: LocalidadE14[] } | null>(null);
   const [error, setError] = useState('');
   const [sexo, setSexo] = useState<Sexo>('');
   const [edad, setEdad] = useState('');
-  const [localidadId, setLocalidadId] = useState<number | null>(null);
+  const [localidadId, setLocalidadIdBase] = useState<number | null>(null);
+  const [upz, setUpz] = useState('');
+  // Al cambiar de localidad, la UPZ elegida deja de aplicar
+  const setLocalidadId = useCallback((id: number | null) => { setLocalidadIdBase(id); setUpz(''); }, []);
 
   const cargar = useCallback(async () => {
     try {
-      const [d, t] = await Promise.all([api.demografia(), api.tendencia()]);
-      setFilas(d); setTendencia(t); setActualizado(new Date()); setError('');
+      const [d, t, b] = await Promise.all([api.demografia(), api.tendencia(), api.simpatizantesPorBarrio()]);
+      setFilas(d); setTendencia(t); setBarrios(b); setActualizado(new Date()); setError('');
     } catch (e) {
       setError(mensajeError(e));
     }
@@ -68,9 +72,16 @@ export default function Tablero() {
   const censoDe = useCallback((p: PuestoCenso) =>
     sexo === 'femenino' ? p.censo_mujeres : sexo === 'masculino' ? p.censo_hombres : p.censo_total, [sexo]);
 
+  const upzDePuesto = useMemo(() => new Map(puestos.map((p) => [p.id, p.upz])), [puestos]);
+  // UPZ de la localidad elegida, para el filtro
+  const upzsLocalidad = useMemo(() => localidadId == null ? [] :
+    [...new Set(puestos.filter((p) => p.localidad_id === localidadId && p.upz).map((p) => p.upz!))].sort((a, b) => a.localeCompare(b, 'es')),
+  [puestos, localidadId]);
+
   const datos = useMemo(() => {
     if (!filas) return null;
-    const enAlcance = (f: Demografia) => localidadId == null || f.localidad_id === localidadId;
+    const enLocalidad = (f: Demografia) => localidadId == null || f.localidad_id === localidadId;
+    const enAlcance = (f: Demografia) => enLocalidad(f) && (!upz || (f.puesto_id != null && upzDePuesto.get(f.puesto_id) === upz));
     const cumple = (f: Demografia) => enAlcance(f) && (!sexo || f.sexo === sexo) && (!edad || f.rango_edad === edad);
     const filtradas = filas.filter(cumple);
     const total = filtradas.reduce((s, f) => s + f.personas, 0);
@@ -79,7 +90,7 @@ export default function Tablero() {
     // Por puesto
     const porPuesto = new Map<number, number>();
     for (const f of filtradas) if (f.puesto_id != null) porPuesto.set(f.puesto_id, (porPuesto.get(f.puesto_id) ?? 0) + f.personas);
-    const puestosAlcance = puestos.filter((p) => localidadId == null || p.localidad_id === localidadId);
+    const puestosAlcance = puestos.filter((p) => (localidadId == null || p.localidad_id === localidadId) && (!upz || p.upz === upz));
     const filasPuesto: FilaPuesto[] = puestosAlcance
       .map((p) => {
         const n = porPuesto.get(p.id) ?? 0;
@@ -113,6 +124,25 @@ export default function Tablero() {
       .map(([id, e]) => ({ id, nombre: nombreLocalidad.get(id) ?? '', ...e, porMil: porMil(e.registrados, e.censo) }))
       .sort((a, b) => b.registrados - a.registrados);
 
+    // Por UPZ dentro de la localidad elegida (respeta sexo y edad, no la UPZ elegida)
+    const porUpz = new Map<string, { registrados: number; censo: number }>();
+    if (localidadId != null) {
+      for (const p of puestos) {
+        if (p.localidad_id !== localidadId) continue;
+        const k = p.upz ?? 'Zona rural';
+        const e = porUpz.get(k) ?? { registrados: 0, censo: 0 };
+        e.censo += censoDe(p);
+        porUpz.set(k, e);
+      }
+      for (const f of filas) {
+        if (!enLocalidad(f) || f.puesto_id == null || (sexo && f.sexo !== sexo) || (edad && f.rango_edad !== edad)) continue;
+        const e = porUpz.get(upzDePuesto.get(f.puesto_id) ?? 'Zona rural');
+        if (e) e.registrados += f.personas;
+      }
+    }
+    const filasUpz = [...porUpz.entries()].map(([nombre, e]) => ({ nombre, ...e, porMil: porMil(e.registrados, e.censo) }))
+      .sort((a, b) => b.registrados - a.registrados);
+
     const censoAlcance = puestosAlcance.reduce((s, p) => s + censoDe(p), 0);
     const ubicados = total - sinPuesto;
 
@@ -132,12 +162,30 @@ export default function Tablero() {
     const edadTop = [...piramide].sort((a, b) => (b.f + b.m) - (a.f + a.m))[0];
 
     return {
-      total, sinPuesto, ubicados, filasPuesto, filasLocalidad, piramide,
+      total, sinPuesto, ubicados, filasPuesto, filasLocalidad, filasUpz, piramide,
       porMilGeneral: porMil(ubicados, censoAlcance),
       pctMujeres: conSexo ? (100 * mujeres) / conSexo : null,
       edadTop: edadTop && edadTop.f + edadTop.m > 0 ? edadTop.rango : null,
     };
-  }, [filas, puestos, sexo, edad, localidadId, nombreLocalidad, censoDe]);
+  }, [filas, puestos, sexo, edad, localidadId, upz, upzDePuesto, nombreLocalidad, censoDe]);
+
+  // Barrios donde viven: respeta sexo, edad, localidad y UPZ (del barrio)
+  const filasBarrio = useMemo(() => {
+    const m = new Map<number, { nombre: string; localidad: string; detalle: string; personas: number }>();
+    for (const f of barrios) {
+      if ((localidadId != null && f.localidad_id !== localidadId) || (upz && f.upz !== upz)) continue;
+      if ((sexo && f.sexo !== sexo) || (edad && f.rango_edad !== edad)) continue;
+      const e = m.get(f.barrio_id) ?? { nombre: f.barrio, localidad: f.localidad, detalle: localidadId == null ? f.localidad : f.upz ? `UPZ ${f.upz}` : '', personas: 0 };
+      e.personas += f.personas;
+      m.set(f.barrio_id, e);
+    }
+    // Hay barrios con el mismo nombre en dos localidades: se distinguen
+    const veces = new Map<string, number>();
+    for (const b of m.values()) veces.set(b.nombre, (veces.get(b.nombre) ?? 0) + 1);
+    return [...m.values()]
+      .map((b) => (veces.get(b.nombre)! > 1 ? { ...b, nombre: `${b.nombre} (${b.localidad})` } : b))
+      .sort((a, b) => b.personas - a.personas);
+  }, [barrios, sexo, edad, localidadId, upz]);
 
   const ultimos30 = useMemo(() => {
     const m = new Map(tendencia.map((t) => [t.dia, t.nuevos]));
@@ -198,6 +246,14 @@ export default function Tablero() {
                 {localidades.map((l) => <option key={l.id} value={l.id}>{l.nombre}</option>)}
               </select>
             </label>
+            {upzsLocalidad.length > 1 && (
+              <label className="campo"><span>UPZ <QueEs>La UPZ agrupa varios barrios dentro de una localidad. Se cuenta por el puesto donde vota cada persona.</QueEs></span>
+                <select value={upz} onChange={(e) => setUpz(e.target.value)}>
+                  <option value="">Toda la localidad</option>
+                  {upzsLocalidad.map((u) => <option key={u} value={u}>{u}</option>)}
+                </select>
+              </label>
+            )}
             {hayFiltros && <button className="enlace" onClick={() => { setSexo(''); setEdad(''); setLocalidadId(null); }}>Quitar filtros</button>}
           </div>
 
@@ -207,7 +263,7 @@ export default function Tablero() {
                 <h2>Dónde están <QueEs>Cada círculo es un puesto de votación. El tamaño es la cantidad de simpatizantes; el color, cuántos hay por cada 1.000 votantes de ese puesto (más oscuro = más fuerza).</QueEs></h2>
               </div>
             </div>
-            <Mapa filas={datos.filasPuesto} localidadId={localidadId} puestos={puestos} />
+            <Mapa filas={datos.filasPuesto} localidadId={localidadId} upz={upz} puestos={puestos} />
             <LeyendaMapa filas={datos.filasPuesto} />
             {datos.sinPuesto > 0 && (
               <p className="ayuda" style={{ padding: '0 1.25rem 1rem', margin: 0 }}>
@@ -217,11 +273,21 @@ export default function Tablero() {
           </div>
 
           <div className="graficos seccion">
-            <div className="tarjeta">
-              <div className="tarjeta-titulo"><h2>{localidadId ? 'Localidad elegida' : 'Localidades con más simpatizantes'}</h2></div>
-              <BarrasH limite={8} filas={datos.filasLocalidad.filter((l) => l.registrados > 0).map((l) => ({ nombre: l.nombre, valores: [l.registrados], detalle: `${fmt1(l.porMil)} por cada 1.000 votantes` }))}
-                alElegir={(n) => { const l = datos.filasLocalidad.find((x) => x.nombre === n); if (l) setLocalidadId(l.id); }} />
-            </div>
+            {localidadId == null ? (
+              <div className="tarjeta">
+                <div className="tarjeta-titulo"><h2>Localidades con más simpatizantes</h2><small>toca una para ver sus UPZ</small></div>
+                <BarrasH limite={8} filas={datos.filasLocalidad.filter((l) => l.registrados > 0).map((l) => ({ nombre: l.nombre, valores: [l.registrados], detalle: `${fmt1(l.porMil)} por cada 1.000 votantes` }))}
+                  alElegir={(n) => { const l = datos.filasLocalidad.find((x) => x.nombre === n); if (l) setLocalidadId(l.id); }} />
+              </div>
+            ) : (
+              <div className="tarjeta">
+                <div className="tarjeta-titulo"><h2>Simpatizantes por UPZ</h2><small>{nombreLocalidad.get(localidadId)}</small></div>
+                {datos.filasUpz.some((u) => u.registrados > 0)
+                  ? <BarrasH limite={8} filas={datos.filasUpz.filter((u) => u.registrados > 0).map((u) => ({ nombre: u.nombre, valores: [u.registrados], detalle: `${fmt1(u.porMil)} por cada 1.000 votantes` }))}
+                      alElegir={(n) => { if (n !== 'Zona rural') setUpz(n === upz ? '' : n); }} />
+                  : <p className="ayuda">Aún no hay simpatizantes con puesto en esta localidad.</p>}
+              </div>
+            )}
             <div className="tarjeta">
               <div className="tarjeta-titulo"><h2>Registros por día</h2><small>últimos 30 días</small></div>
               <Linea nombre="Registros" puntos={ultimos30.map((d) => ({ etiqueta: new Date(d.dia + 'T12:00:00').toLocaleDateString('es-CO', { day: 'numeric', month: 'short' }).replace('.', ''), valor: d.nuevos }))} />
@@ -229,6 +295,15 @@ export default function Tablero() {
             <div className="tarjeta">
               <div className="tarjeta-titulo"><h2>Edad y sexo</h2>{edad && <small>filtro de edad: {edad}</small>}</div>
               <PiramideG filas={datos.piramide.map((p) => ({ rango: p.rango, mujeres: p.f, hombres: p.m }))} />
+            </div>
+            <div className="tarjeta">
+              <div className="tarjeta-titulo">
+                <h2>Barrios con más simpatizantes <QueEs>Es el barrio donde vive cada persona, según la lista oficial de barrios de Bogotá. Solo cuenta a quienes se les anotó el barrio al registrarlos.</QueEs></h2>
+                <small>dónde viven</small>
+              </div>
+              {filasBarrio.length
+                ? <BarrasH limite={8} filas={filasBarrio.map((b) => ({ nombre: b.nombre, valores: [b.personas], detalle: b.detalle }))} />
+                : <p className="ayuda">Aún no hay simpatizantes con barrio anotado{hayFiltros || upz ? ' con estos filtros' : ''}.</p>}
             </div>
             {t14 && t14.verif > 0 && (
               <div className="tarjeta">
@@ -267,7 +342,7 @@ export default function Tablero() {
                     <tbody>
                       {[...datos.filasPuesto].sort((a, b) => b.registrados - a.registrados).slice(0, 10).map((p) => (
                         <tr key={p.puesto.id}>
-                          <td>{p.puesto.nombre}<small>{p.localidad}</small></td>
+                          <td>{p.puesto.nombre}<small>{p.localidad}{p.puesto.upz ? ` · UPZ ${p.puesto.upz}` : ''}</small></td>
                           <td className="num">{formatoNumero(p.registrados)}</td>
                           <td className="num solo-ancho">{formatoNumero(p.censo)}</td>
                           <td className="num">{fmt1(p.porMil)}</td>
@@ -300,7 +375,7 @@ function colorPara(valor: number, c: number[]) {
   return valor <= c[0] ? RAMPA[0] : valor <= c[1] ? RAMPA[1] : valor <= c[2] ? RAMPA[2] : RAMPA[3];
 }
 
-function Mapa({ filas, localidadId, puestos }: { filas: FilaPuesto[]; localidadId: number | null; puestos: PuestoCenso[] }) {
+function Mapa({ filas, localidadId, upz, puestos }: { filas: FilaPuesto[]; localidadId: number | null; upz: string; puestos: PuestoCenso[] }) {
   const contenedor = useRef<HTMLDivElement>(null);
   const mapa = useRef<L.Map | null>(null);
   const capa = useRef<L.LayerGroup | null>(null);
@@ -335,7 +410,7 @@ function Mapa({ filas, localidadId, puestos }: { filas: FilaPuesto[]; localidadI
         color: '#ffffff', weight: 2, fillColor: colorPara(f.porMil, c), fillOpacity: 0.85,
       })
         .bindTooltip(
-          `<strong>${f.puesto.nombre}</strong><br>${f.localidad}<br>` +
+          `<strong>${f.puesto.nombre}</strong><br>${f.localidad}${f.puesto.upz ? ` · UPZ ${f.puesto.upz}` : ''}<br>` +
           `${formatoNumero(f.registrados)} simpatizantes · ${formatoNumero(f.censo)} votantes<br>` +
           `${fmt1(f.porMil)} por cada 1.000`,
           { direction: 'top', sticky: false },
@@ -344,10 +419,10 @@ function Mapa({ filas, localidadId, puestos }: { filas: FilaPuesto[]; localidadI
     }
     // Encuadre: la localidad elegida (todos sus puestos) o donde hay datos
     const base = localidadId != null
-      ? puestos.filter((p) => p.localidad_id === localidadId && p.latitud != null && p.longitud != null)
+      ? puestos.filter((p) => p.localidad_id === localidadId && (!upz || p.upz === upz) && p.latitud != null && p.longitud != null)
       : conCoord.map((f) => f.puesto);
     if (base.length) m.fitBounds(L.latLngBounds(base.map((p) => [p.latitud!, p.longitud!] as [number, number])), { padding: [24, 24], maxZoom: 15, animate: false });
-  }, [filas, localidadId, puestos]);
+  }, [filas, localidadId, upz, puestos]);
 
   return <div ref={contenedor} className="mapa" role="img" aria-label="Mapa de puestos de votación con simpatizantes" />;
 }

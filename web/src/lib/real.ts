@@ -2,7 +2,7 @@
 // datos (permisos por fila); aquí solo se arman las consultas.
 import { createClient } from '@supabase/supabase-js';
 import type {
-  Api, Demografia, FilaImportacion, PuestoCenso, Tendencia,
+  Api, Barrio, Demografia, FilaBarrio, FilaImportacion, PuestoCenso, Tendencia,
   AvanceE14, Eleccion, CalidadLider, FilaPlantillaE14, PuestoCodigos, RegistrosMesa, ResultadoFilaE14, LiderE14, LocalidadE14, MesaE14, MesaEnRevision, MesaPendiente, MiDigitacion, PuestoE14, GrupoRevision, Importacion, Lider, Localidad, MiembroEquipo,
   PersonaFila, Puesto, Rol, Sesion, Sugerencia, OpcionVerComo, EnlaceLider,
   SeguimientoLider, DiaDFila, Testigo, CoberturaMesa, AlertaCalidad,
@@ -243,6 +243,10 @@ export const api: Api = {
     return r?.[0] ?? null;
   },
 
+  async barrios(): Promise<Barrio[]> {
+    return todas((a, b) => sb.from('barrios').select('id, localidad_id, nombre, upz').order('nombre').order('id').range(a, b));
+  },
+
   async lideres(): Promise<Lider[]> {
     const [fichas, avance] = await Promise.all([
       todas((a, b) => sb.from('lideres').select('id, nombre, cedula, telefono, meta_votos, coordinador_id, perfil_id')
@@ -285,6 +289,7 @@ export const api: Api = {
       puesto_reportado: p.puestoId ? null : p.puestoReportado,
       direccion_reportada: p.puestoId ? null : p.direccionReportada,
       mesa_reportada: p.mesa,
+      barrio_id: p.barrioId ?? null,
       origen: 'manual',
       consentimiento_version: AVISO_VERSION,
       consentimiento_en: p.capturadoEn ?? new Date().toISOString(),
@@ -314,9 +319,12 @@ export const api: Api = {
   async demografia(): Promise<Demografia[]> {
     return vista<Demografia>('v_demografia');
   },
+  async simpatizantesPorBarrio(): Promise<FilaBarrio[]> {
+    return vista<FilaBarrio>('v_barrios');
+  },
   async censoPuestos(): Promise<PuestoCenso[]> {
     const filas = await todas((a, b) => sb.from('puestos')
-      .select('id, localidad_id, nombre, latitud, longitud, censo_mujeres, censo_hombres, censo_total').order('id').range(a, b));
+      .select('id, localidad_id, nombre, latitud, longitud, censo_mujeres, censo_hombres, censo_total, upz').order('id').range(a, b));
     // numeric de Postgres llega como texto
     return (filas as Record<string, unknown>[]).map((p) => ({
       ...(p as unknown as PuestoCenso),
