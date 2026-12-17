@@ -906,6 +906,44 @@ console.log('Campaña: seguimiento, Día D, testigos y alertas');
     await page.locator('.velo').click({ position: { x: 5, y: 5 } });
     await page.screenshot({ path: join(capturas, '52-eventos.png'), fullPage: true });
   });
+  await paso('eventos: registro en la entrada y análisis del evento', async () => {
+    const suba = page.locator('.evento', { hasText: 'Reunión en Suba' });
+    await suba.getByRole('button', { name: 'Registrar asistente' }).click();
+    // Alguien que ya está en la base: basta la cédula
+    await page.getByLabel('Cédula').fill('52000000');
+    await page.getByRole('button', { name: 'Marcar asistencia' }).click();
+    await page.getByRole('status').filter({ hasText: /quedó marcada|ya tenía/ }).waitFor();
+    // Una persona nueva: pide sus datos y el barrio
+    await page.getByLabel('Cédula').fill('99887766');
+    await page.getByRole('button', { name: 'Marcar asistencia' }).click();
+    await page.getByText('Es una persona nueva').waitFor();
+    await page.getByLabel('Nombres').fill('Rosa');
+    await page.getByLabel('Celular').fill('3105551234');
+    await page.getByLabel('Edad').fill('41');
+    await page.locator('.ventana').getByRole('button', { name: 'Femenino' }).click();
+    await page.getByPlaceholder('Escribe el nombre del barrio…').fill('cedri');
+    await page.getByRole('option', { name: /^Cedritos.*Usaquén/ }).click();
+    await page.locator('.ventana .casilla input').check();
+    await page.screenshot({ path: join(capturas, '52b-evento-entrada.png') });
+    await page.getByRole('button', { name: 'Registrar y marcar asistencia' }).click();
+    await page.getByRole('status').filter({ hasText: 'quedó registrada' }).waitFor();
+    await page.getByRole('button', { name: 'Terminar' }).click();
+    await suba.getByText(/^24|25$/).first().waitFor();
+    // Análisis: solo cifras
+    await suba.getByRole('button', { name: 'Análisis' }).click();
+    await page.getByRole('heading', { name: 'De qué barrios vienen' }).waitFor();
+    assert.ok(await page.locator('.ventana .barra-h').count() > 5, 'barras del análisis');
+    assert.match(await page.locator('.ventana').innerText(), /registrados en la entrada/);
+    assert.match(await page.locator('.ventana').innerText(), /ya habían ido a otro evento/);
+    await page.screenshot({ path: join(capturas, '52c-evento-analisis.png'), fullPage: true });
+    await page.locator('.velo').click({ position: { x: 5, y: 5 } });
+    await page.locator('.velo').waitFor({ state: 'detached' });
+    const comparar = page.locator('details', { has: page.locator('summary', { hasText: 'Comparar eventos' }) });
+    await comparar.locator('summary').click();
+    await comparar.locator('th', { hasText: 'Ya habían ido a otro' }).waitFor({ state: 'attached' });
+    const tabla = await comparar.locator('table').evaluate((t) => t.textContent);
+    assert.match(tabla, /Reunión en Suba.*Caravana en Kennedy|Caravana en Kennedy.*Reunión en Suba/s, tabla);
+  });
   await paso('metas: fechas, semáforo, cambiar meta y ranking', async () => {
     await page.getByRole('link', { name: 'Metas' }).click();
     await page.locator('.meta-fila').first().waitFor();

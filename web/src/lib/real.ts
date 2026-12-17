@@ -8,7 +8,7 @@ import type {
   SeguimientoLider, DiaDFila, Testigo, CoberturaMesa, AlertaCalidad,
   Politica, SolicitudDatos, DatoTitular, AccionSensible, Historico, PotencialPuesto, FilaHistoricoResultado, MetaLider, FechasMeta, RankingFila, Evento, LecturaE14, ResultadoLectura, EstadoMesa,
 } from './tipos';
-import { AVISO_IMPORTAR_VERSION, AVISO_VERSION } from './tipos';
+import { AVISO_IMPORTAR_VERSION, AVISO_VERSION, type FilaAnaliticaEvento, type ResultadoPuerta } from './tipos';
 import { edadDesde, hoyISO } from './utilidades';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
@@ -702,12 +702,22 @@ export const api: Api = {
     return filas.filter((f) => f.persona).map((f) => ({ persona_id: f.persona_id, nueva: f.nueva, en: f.en, nombres: f.persona!.nombres,
       apellidos: f.persona!.apellidos, telefono: f.persona!.telefono, lider: f.persona!.lider?.nombre ?? null }));
   },
+  async registrarAsistenciaPuerta(eventoId, d) {
+    const { barrioId, ...resto } = d;
+    const p: Record<string, unknown> = { ...resto, aviso_version: AVISO_VERSION };
+    if (barrioId) p.barrio_id = barrioId;
+    return ok(await sb.rpc('registrar_asistencia_puerta', { p_evento: eventoId, p })) as ResultadoPuerta;
+  },
+  async analiticaEventos() {
+    return vista<FilaAnaliticaEvento>('v_eventos_analitica');
+  },
   async eventoInfo(token) {
     const r = lista(await sb.rpc('evento_info', { p_token: token })) as { evento: string; campana: string; fecha: string; lugar: string | null; slug: string }[];
     return r[0] ?? null;
   },
   async registrarAsistencia(token, d) {
-    sinError(await sb.rpc('registrar_asistencia', { p_token: token, p: { ...d, aviso_version: AVISO_VERSION } }));
+    const { barrioId, ...resto } = d;
+    sinError(await sb.rpc('registrar_asistencia', { p_token: token, p: { ...resto, barrio_id: barrioId ?? null, aviso_version: AVISO_VERSION } }));
   },
   // ── Transporte ─────────────────────────────────────────────────────
   async marcarTransporte(personaId, necesita) {

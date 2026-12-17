@@ -3,7 +3,8 @@ import { useEffect, useState, type FormEvent } from 'react';
 import { useParams } from 'react-router-dom';
 import { CheckCircle2, ShieldCheck } from 'lucide-react';
 import { useSesion } from '../lib/sesion';
-import { SEXOS, type DatosAsistencia, type Sexo } from '../lib/tipos';
+import { SEXOS, type Barrio, type DatosAsistencia, type Localidad, type Sexo } from '../lib/tipos';
+import SelectorBarrio from '../componentes/SelectorBarrio';
 import { mensajeError, soloDigitos } from '../lib/utilidades';
 
 const VACIO: DatosAsistencia = { cedula: '', nombres: '', apellidos: '', telefono: '', sexo: '', edad: '', acepta: false };
@@ -16,6 +17,9 @@ export default function EventoPublico() {
   const [error, setError] = useState('');
   const [enviando, setEnviando] = useState(false);
   const [listo, setListo] = useState(false);
+  const [barrio, setBarrio] = useState<Barrio | null>(null);
+  const [localidades, setLocalidades] = useState<Localidad[]>([]);
+  useEffect(() => { api.localidades().then(setLocalidades).catch(() => {}); }, [api]);
   useEffect(() => { api.eventoInfo(token).then(setInfo).catch(() => setInfo(null)); }, [api, token]);
   const poner = <K extends keyof DatosAsistencia>(k: K, v: DatosAsistencia[K]) => setD((x) => ({ ...x, [k]: v }));
 
@@ -28,7 +32,7 @@ export default function EventoPublico() {
     if (!(Number(d.edad) >= 18)) return setError('Escribe tu edad (debes ser mayor de edad).');
     if (!d.acepta) return setError('Para registrarte debes aceptar el tratamiento de tus datos.');
     setEnviando(true);
-    try { await api.registrarAsistencia(token, d); setListo(true); window.scrollTo(0, 0); } catch (err) { setError(mensajeError(err)); } finally { setEnviando(false); }
+    try { await api.registrarAsistencia(token, { ...d, barrioId: barrio?.id ?? null }); setListo(true); window.scrollTo(0, 0); } catch (err) { setError(mensajeError(err)); } finally { setEnviando(false); }
   };
 
   const cabecera = (
@@ -72,6 +76,7 @@ export default function EventoPublico() {
           </fieldset>
           <label className="campo" style={{ maxWidth: 140 }}><span>Edad</span><input type="number" inputMode="numeric" min={18} max={120} value={d.edad} onChange={(e) => poner('edad', e.target.value)} /></label>
         </div>
+        <SelectorBarrio localidades={localidades} elegido={barrio} onElegir={setBarrio} />
         <label className="casilla">
           <input type="checkbox" checked={d.acepta} onChange={(e) => poner('acepta', e.target.checked)} />
           <span>Autorizo el tratamiento de mis datos personales, incluido el dato sensible de mi preferencia política, con fines logísticos y de conteo de la campaña,
