@@ -75,9 +75,10 @@ const G: Guias = {
     'Crea el evento y elige con qué líder quedan los nuevos.',
     'Proyecta o imprime el QR en la entrada; cada persona lo escanea y llena sus datos.',
     'Al final cierra el evento para que el QR deje de funcionar.'] },
-  '/dia-d': { para: 'El día de la elección: saber quién ya votó y a quién falta recordarle.', pasos: [
-    'Marca “Ya votó” a cada persona a medida que te confirme.',
-    'A los que faltan, mándales un recordatorio por WhatsApp con su puesto y mesa.',
+  '/dia-d': { para: 'El día de la elección, en vivo: testigos en su mesa, incidencias en los puestos, avance del E14 y recordatorios.', pasos: [
+    'Mándale a cada testigo su enlace: desde ahí marca “Ya llegué” y reporta incidencias, sin cuenta.',
+    'Mira el semáforo: en rojo están los puestos con una incidencia grave o sin testigos.',
+    'Con “Recordar” le escribes por WhatsApp a cada persona que hoy es el día, y queda anotado.',
     'En Transporte está la lista de quienes necesitan que los lleven, por puesto.'] },
   '/testigos': { para: 'Que cada mesa donde hay simpatizantes tenga un testigo que cuide el voto y tome la foto del E14.', pasos: [
     'Mira “Dónde faltan testigos”: primero los puestos con más simpatizantes sin cubrir.',

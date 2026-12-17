@@ -820,14 +820,14 @@ console.log('Campaña: seguimiento, Día D, testigos y alertas');
     await primero.getByRole('button', { name: 'Confirmó' }).click();
     await page.locator('.aviso.ok', { hasText: nombre }).waitFor();
   });
-  await paso('Día D: el líder marca que alguien votó', async () => {
+  await paso('Día D: el líder le recuerda a su gente y lo deja anotado', async () => {
     await page.getByRole('link', { name: 'Día D' }).click();
-    const boton = page.getByRole('button', { name: /Marcar que votó/ }).first();
+    assert.equal(await page.getByText(/ya votó|Marcar que votó/i).count(), 0, 'sin "ya votó"');
+    const boton = page.getByRole('button', { name: 'Marcar como recordado' }).first();
     await boton.waitFor();
     await boton.click();
-    await page.locator('.aviso.ok', { hasText: 'ya votó' }).waitFor();
-    await page.getByRole('button', { name: 'Ya votaron' }).click();
-    await page.getByRole('button', { name: /Ya votó/ }).first().waitFor();
+    await page.getByRole('button', { name: 'Ya les recordé' }).click();
+    await page.getByRole('button', { name: 'Ya le recordé' }).first().waitFor();
     await page.getByText('Transporte').first().click();
     await page.locator('.grupo-transporte').first().waitFor();
     await page.screenshot({ path: join(capturas, '41-dia-d.png'), fullPage: true });
@@ -843,6 +843,48 @@ console.log('Campaña: seguimiento, Día D, testigos y alertas');
     await page.screenshot({ path: join(capturas, '44-menu-colapsado.png') });
     await titulo.click();
     assert.equal(await page.getByRole('link', { name: 'Equipo' }).isVisible(), true);
+  });
+  await paso('Día D: semáforo, incidencias y testigos en vivo', async () => {
+    await page.getByRole('link', { name: 'Día D' }).click();
+    await page.getByRole('heading', { name: /Semáforo por puesto/ }).waitFor();
+    await page.locator('.lista-semaforo .punto-semaforo.rojo').first().waitFor();
+    // Reportar una incidencia desde el panel
+    await page.getByRole('button', { name: 'Reportar incidencia' }).click();
+    await page.locator('.ventana').getByLabel('Localidad').selectOption({ label: 'Usaquén' });
+    await page.getByPlaceholder('Busca por nombre o dirección…').fill('servita');
+    await page.getByRole('option', { name: /SERVITA/ }).click();
+    await page.getByLabel('¿Qué pasó?').selectOption({ label: 'Falta material o tarjetones' });
+    await page.locator('.ventana').getByLabel(/^Mesa/).fill('2');
+    await page.getByLabel(/Es grave/).check();
+    await page.locator('.ventana').getByRole('button', { name: 'Reportar' }).click();
+    const nueva = page.locator('.lista-incidencias li', { hasText: 'SERVITA' });
+    await nueva.waitFor();
+    await nueva.getByRole('button', { name: 'Resuelta' }).click();
+    await page.locator('.lista-incidencias li.resuelta', { hasText: 'SERVITA' }).waitFor();
+    // Testigos: marcar la llegada desde el panel
+    const testigos = page.locator('details', { has: page.locator('summary', { hasText: /^Testigos/ }) });
+    await testigos.locator('summary').click();
+    const antes = await testigos.locator('summary .cuenta').innerText();
+    await testigos.getByRole('button', { name: 'Marcar que llegó' }).first().click();
+    await page.waitForFunction(([t]) => [...document.querySelectorAll('details.plegable > summary')].some((x) => /^Testigos/.test(x.textContent) && !x.textContent.includes(t)), [antes]);
+    await page.screenshot({ path: join(capturas, '43-dia-d-admin.png'), fullPage: true });
+  });
+  await paso('Día D: el testigo abre su enlace, marca que llegó y reporta', async () => {
+    const p = await ctx.newPage();
+    await p.goto(base + '/t/demotestigo3');
+    await p.getByRole('heading', { name: /^Hola/ }).waitFor();
+    await p.getByRole('button', { name: 'Ya llegué a mi mesa' }).click();
+    await p.getByText(/Marcaste que llegaste/).waitFor();
+    await p.getByRole('button', { name: 'Reportar', exact: true }).click();
+    await p.getByText('Elige qué pasó.').waitFor();
+    await p.getByLabel('¿Qué pasó?').selectOption({ label: 'Presión o compra de votos' });
+    await p.getByLabel(/^Detalle/).fill('Están ofreciendo mercados a la entrada');
+    await p.getByRole('button', { name: 'Reportar', exact: true }).click();
+    await p.getByText(/tu coordinador ya ve la incidencia/).waitFor();
+    await p.screenshot({ path: join(capturas, '43b-testigo-enlace.png'), fullPage: true });
+    await p.goto(base + '/t/inventado');
+    await p.getByText(/ya no es válido/).waitFor();
+    await p.close();
   });
   await paso('datos personales: atender una solicitud de supresión', async () => {
     await page.getByRole('link', { name: 'Datos personales' }).click();

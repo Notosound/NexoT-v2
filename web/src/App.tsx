@@ -18,6 +18,7 @@ import Analisis from './paginas/Analisis';
 import MisEstadisticas from './paginas/MisEstadisticas';
 import MiEnlace from './paginas/MiEnlace';
 import RegistroPublico from './paginas/RegistroPublico';
+import TestigoPublico from './paginas/TestigoPublico';
 import Seguimiento from './paginas/Seguimiento';
 import DiaD from './paginas/DiaD';
 import Testigos from './paginas/Testigos';
@@ -52,6 +53,10 @@ export default function App() {
   // Asistencia a un evento (QR): pública
   if (ruta.startsWith('/e/')) {
     return <Routes><Route path="/e/:token" element={<EventoPublico />} /></Routes>;
+  }
+  // Enlace personal del testigo el Día D: público
+  if (ruta.startsWith('/t/')) {
+    return <Routes><Route path="/t/:token" element={<TestigoPublico />} /></Routes>;
   }
   // Política de datos y solicitudes de los titulares: pública
   if (ruta.startsWith('/privacidad/')) {

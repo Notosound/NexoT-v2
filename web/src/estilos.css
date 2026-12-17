@@ -884,3 +884,19 @@ a.cifra-tarjeta:hover { box-shadow: none; border-color: var(--marca); }
 .aviso-legal-importar { display: grid; gap: 0.6rem; margin-bottom: 1rem; max-height: 60vh; overflow-y: auto; }
 .aviso-legal-importar p, .aviso-legal-importar li { line-height: 1.5; margin: 0; }
 .aviso-legal-importar ol { margin: 0; padding-left: 1.2rem; display: grid; gap: 0.45rem; }
+
+/* Día D: semáforo por puesto e incidencias */
+.lista-semaforo, .lista-incidencias { list-style: none; margin: 0; padding: 0; display: grid; gap: 0.4rem; }
+.lista-semaforo li { display: grid; grid-template-columns: auto 1fr auto; gap: 0.75rem; align-items: center; padding: 0.55rem 0.2rem; border-bottom: 1px solid var(--borde); }
+.lista-semaforo li:last-child { border-bottom: 0; }
+.lista-semaforo small, .lista-incidencias small { display: block; color: var(--texto-3); }
+.lista-semaforo .ayuda { text-align: right; font-size: 0.85rem; }
+.punto-semaforo { display: inline-block; width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; vertical-align: -1px; }
+.punto-semaforo.rojo { background: #dc2626; box-shadow: 0 0 0 3px rgb(220 38 38 / 0.18); }
+.punto-semaforo.amarillo { background: #eab308; box-shadow: 0 0 0 3px rgb(234 179 8 / 0.2); }
+.punto-semaforo.verde { background: #16a34a; box-shadow: 0 0 0 3px rgb(22 163 74 / 0.18); }
+.lista-incidencias li { display: grid; grid-template-columns: 1fr auto; gap: 0.75rem; align-items: start; padding: 0.65rem 0.8rem; border: 1px solid var(--borde); border-radius: 12px; }
+.lista-incidencias li.grave { border-color: #fca5a5; background: rgb(220 38 38 / 0.06); }
+.lista-incidencias li.resuelta { opacity: 0.6; }
+.lista-incidencias p { margin: 0.3rem 0 0; font-size: 0.9rem; }
+.punto-semaforo.gris { background: var(--borde-fuerte); }

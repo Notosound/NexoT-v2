@@ -58,7 +58,7 @@ test('solicitudes: el titular radica sin sesión, con plazo legal y límite', as
 
 test('supresión: borra los datos personales en todas partes, también en la auditoría', async () => {
   await base.como(lider, `select registrar_contacto($1, 'confirmado', 'llamada', 'Vive con la mamá')`, [persona]);
-  await base.como(lider, 'select marcar_voto($1, $2, true)', [eleccion, persona]);
+  await base.como(lider, 'select marcar_recordado($1, $2, true)', [eleccion, persona]);
   await base.como(admin, `select asignar_testigo($1, $2, 1, '{}')`, [eleccion, persona]);
   const [{ id }] = await base.sistema(`select id from solicitudes_datos where tipo = 'supresion'`);
 
