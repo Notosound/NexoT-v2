@@ -936,10 +936,13 @@ console.log('Campaña: seguimiento, Día D, testigos y alertas');
     assert.match(await page.locator('.ventana').innerText(), /registrados en la entrada/);
     assert.match(await page.locator('.ventana').innerText(), /ya habían ido a otro evento/);
     await page.screenshot({ path: join(capturas, '52c-evento-analisis.png'), fullPage: true });
-    await page.keyboard.press('Escape');
     await page.locator('.velo').click({ position: { x: 5, y: 5 } });
-    await page.locator('summary', { hasText: 'Comparar eventos' }).click();
-    await page.getByRole('columnheader', { name: 'Ya habían ido a otro' }).waitFor();
+    await page.locator('.velo').waitFor({ state: 'detached' });
+    const comparar = page.locator('details', { has: page.locator('summary', { hasText: 'Comparar eventos' }) });
+    await comparar.locator('summary').click();
+    await comparar.getByRole('columnheader', { name: 'Ya habían ido a otro' }).waitFor({ timeout: 10000 }).catch(async (e) => {
+      throw new Error(`${e.message.split('\n')[0]} | abierto=${await comparar.evaluate((d) => d.open)}`);
+    });
   });
   await paso('metas: fechas, semáforo, cambiar meta y ranking', async () => {
     await page.getByRole('link', { name: 'Metas' }).click();
