@@ -99,7 +99,14 @@ export interface Evento {
   localidad: string | null; asistentes: number; nuevos: number;
 }
 export interface Asistente { persona_id: string; nombres: string; apellidos: string; telefono: string | null; lider: string | null; nueva: boolean; en: string }
-export interface DatosAsistencia { cedula: string; nombres: string; apellidos: string; telefono: string; sexo: Sexo | ''; edad: string; acepta: boolean }
+export interface DatosAsistencia { cedula: string; nombres: string; apellidos: string; telefono: string; sexo: Sexo | ''; edad: string; acepta: boolean; barrioId?: number | null }
+/** Resultado del registro en la entrada */
+export type ResultadoPuerta = 'marcada' | 'ya_estaba' | 'nueva' | 'faltan_datos';
+/** Analítica de eventos: cifras agregadas por evento */
+export interface FilaAnaliticaEvento {
+  evento_id: string; sexo: string; rango_edad: string; barrio: string | null; localidad_barrio: string | null;
+  hora: number; nueva: boolean; canal: 'qr' | 'puerta'; repite: boolean; compromiso: Compromiso; personas: number;
+}
 
 
 // Lectura automática de E14
@@ -482,6 +489,9 @@ export interface Api {
   asistentes(eventoId: string): Promise<Asistente[]>;
   eventoInfo(token: string): Promise<{ evento: string; campana: string; fecha: string; lugar: string | null; slug: string } | null>;
   registrarAsistencia(token: string, d: DatosAsistencia): Promise<void>;
+  /** Registro en la entrada por el equipo. Sin datos de persona (solo cédula) devuelve 'faltan_datos' si es nueva. */
+  registrarAsistenciaPuerta(eventoId: string, d: Partial<DatosAsistencia> & { cedula: string }): Promise<ResultadoPuerta>;
+  analiticaEventos(): Promise<FilaAnaliticaEvento[]>;
   // transporte el Día D
   marcarTransporte(personaId: string, necesita: boolean): Promise<void>;
   personasTransporte(): Promise<PersonaFila[]>;

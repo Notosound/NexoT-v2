@@ -5,7 +5,7 @@ import type {
   Api, Barrio, Demografia, FilaBarrio, FilaImportacion, PuestoCenso, Tendencia,
   Eleccion, EstadoMesa, CalidadLider, PuestoCodigos, RegistrosMesa, ResultadoFilaE14, LiderE14, LocalidadE14, MesaE14, PuestoE14, TotalesE14, GrupoRevision, Importacion, Lider, Localidad, MiembroEquipo,
   PersonaFila, Puesto, Rol, Sesion, Sexo, Sugerencia, Compromiso, Testigo,
-  Politica, SolicitudDatos, AccionSensible, FactorDosPasos, Historico, PotencialPuesto, FilaHistoricoResultado, MetaLider, RankingFila, Semaforo, Evento, Asistente, LecturaE14, ResultadoLectura,
+  FilaAnaliticaEvento, ResultadoPuerta, Politica, SolicitudDatos, AccionSensible, FactorDosPasos, Historico, PotencialPuesto, FilaHistoricoResultado, MetaLider, RankingFila, Semaforo, Evento, Asistente, LecturaE14, ResultadoLectura,
 } from './tipos';
 import QRCode from 'qrcode';
 import { TERMINOS_VERSION } from './tipos';
@@ -251,9 +251,15 @@ function sembrarEventos() {
   if (eventosDemo.length) return;
   eventosDemo.push({ id: 'ev-1', nombre: 'Reunión en Suba (demo)', fecha: new Date(Date.now() - 3 * 86_400_000).toISOString(), lugar: 'Salón comunal',
     activo: true, token: 'demoevento1', lider_id: 'l-1', localidadId: 11,
-    asistencias: personas.filter((p) => p.liderId === 'l-1').slice(0, 23).map((p, i) => ({ personaId: p.id, nueva: i % 4 === 0, en: p.creadoEn })) });
+    asistencias: personas.filter((p) => p.liderId === 'l-1').slice(0, 23).map((p, i) => ({ personaId: p.id, nueva: i % 4 === 0, canal: i % 5 === 0 ? 'puerta' as const : 'qr' as const,
+      en: new Date(Date.now() - 3 * 86_400_000 + (i % 6) * 15 * 60_000).toISOString() })) });
+  // Un evento anterior, para comparar y ver quién repite
+  eventosDemo.push({ id: 'ev-0', nombre: 'Caravana en Kennedy (demo)', fecha: new Date(Date.now() - 10 * 86_400_000).toISOString(), lugar: 'Parque Timiza',
+    activo: false, token: 'demoevento0', lider_id: 'l-1', localidadId: 8,
+    asistencias: personas.filter((p) => p.liderId === 'l-1').slice(10, 50).map((p, i) => ({ personaId: p.id, nueva: i % 3 === 0, canal: i % 4 === 0 ? 'puerta' as const : 'qr' as const,
+      en: new Date(Date.now() - 10 * 86_400_000 + (i % 8) * 20 * 60_000).toISOString() })) });
 }
-const eventosDemo: (Omit<Evento, 'asistentes' | 'nuevos' | 'lider' | 'localidad'> & { localidadId: number | null; asistencias: { personaId: string; nueva: boolean; en: string }[] })[] = [];
+const eventosDemo: (Omit<Evento, 'asistentes' | 'nuevos' | 'lider' | 'localidad'> & { localidadId: number | null; asistencias: { personaId: string; nueva: boolean; en: string; canal?: 'qr' | 'puerta' }[] })[] = [];
 const fechasDemo: { inicio: string | null; fin: string | null } = { inicio: null, fin: null };
 // Resultados históricos inventados para la demostración: votos por puesto
 // con variación por localidad, para que el análisis de potencial tenga forma
@@ -1254,6 +1260,60 @@ export const api: Api = {
       nueva = true;
     }
     if (!e.asistencias.some((a) => a.personaId === p!.id)) e.asistencias.push({ personaId: p.id, nueva, en: new Date().toISOString() });
+    if (nueva && d.barrioId) p.barrioId = d.barrioId;
+  },
+  async registrarAsistenciaPuerta(eventoId, d): Promise<ResultadoPuerta> {
+    await espera(200); soloLectura();
+    if (!['admin', 'coordinador', 'lider'].includes(yo().rol)) throw new Error('Tu rol no puede registrar asistentes');
+    const e = eventosDemo.find((x) => x.id === eventoId && (yo().rol === 'admin' || misLideres().some((l) => l.id === x.lider_id)));
+    if (!e) throw new Error('Evento no encontrado');
+    if (!e.activo) throw new Error('Este evento está cerrado. Reábrelo para registrar asistentes.');
+    const ced = d.cedula.replace(/\D/g, '');
+    if (!/^\d{5,10}$/.test(ced)) throw new Error('Revisa la cédula: solo números, entre 5 y 10 dígitos.');
+    const ya = personas.find((x) => x.cedula === ced && !x.eliminada);
+    if (ya) {
+      if (e.asistencias.some((a) => a.personaId === ya.id)) return 'ya_estaba';
+      e.asistencias.push({ personaId: ya.id, nueva: false, canal: 'puerta', en: new Date().toISOString() });
+      return 'marcada';
+    }
+    if (d.nombres === undefined) return 'faltan_datos';
+    if (!d.nombres.trim()) throw new Error('Escribe el nombre.');
+    if (!/^3\d{9}$/.test(d.telefono ?? '')) throw new Error('El celular debe tener 10 dígitos y empezar por 3.');
+    if (!d.sexo) throw new Error('Elige una opción en sexo.');
+    if (!(Number(d.edad) >= 18 && Number(d.edad) <= 120)) throw new Error('Escribe la edad (debe ser mayor de edad).');
+    if (!d.acepta) throw new Error('Sin la autorización de datos no se puede registrar.');
+    const p: PersonaDemo = { id: `p-${personas.length + 1}`, cedula: ced, nombres: d.nombres.trim(), apellidos: (d.apellidos ?? '').trim(), sexo: d.sexo as Sexo,
+      fechaNacimiento: null, edad: Number(d.edad), edadEn: hoyISO(), telefono: d.telefono!, liderId: e.lider_id, localidadId: null, puestoId: null,
+      puestoReportado: null, direccionReportada: null, mesa: null, creadoEn: new Date().toISOString(), eliminada: false, origen: 'manual', barrioId: d.barrioId ?? null };
+    personas.push(p);
+    e.asistencias.push({ personaId: p.id, nueva: true, canal: 'puerta', en: new Date().toISOString() });
+    return 'nueva';
+  },
+  async analiticaEventos(): Promise<FilaAnaliticaEvento[]> {
+    await espera();
+    sembrarEventos();
+    const u = yo();
+    const visiblesL = new Set(misLideres().map((l) => l.id));
+    const m = new Map<string, FilaAnaliticaEvento>();
+    for (const e of eventosDemo.filter((x) => u.rol === 'admin' || u.rol === 'candidato' || visiblesL.has(x.lider_id))) {
+      for (const a of e.asistencias) {
+        const p = personas.find((x) => x.id === a.personaId);
+        if (!p || p.eliminada) continue;
+        const ed = edadDesde(p.fechaNacimiento, p.edad, p.edadEn);
+        const rango = ed == null ? 'sin dato' : ed < 25 ? '18-24' : ed < 35 ? '25-34' : ed < 45 ? '35-44' : ed < 55 ? '45-54' : ed < 65 ? '55-64' : '65+';
+        const b = BARRIOS.find((x) => x.id === p.barrioId);
+        const repite = eventosDemo.some((o) => o.id !== e.id && o.asistencias.some((x) => x.personaId === p.id && x.en < a.en));
+        const hora = Number(new Date(a.en).toLocaleString('en-US', { timeZone: 'America/Bogota', hour: 'numeric', hour12: false })) % 24;
+        const fila: FilaAnaliticaEvento = {
+          evento_id: e.id, sexo: p.sexo ?? 'sin dato', rango_edad: rango, barrio: b?.nombre ?? null,
+          localidad_barrio: b ? LOCALIDADES.find((l) => l.id === b.localidad_id)?.nombre ?? null : null,
+          hora, nueva: a.nueva, canal: a.canal ?? 'qr', repite, compromiso: p.compromiso ?? 'sin_contactar', personas: 0,
+        };
+        const k = JSON.stringify({ ...fila, personas: 0 });
+        (m.get(k) ?? (m.set(k, fila), fila)).personas++;
+      }
+    }
+    return [...m.values()];
   },
   async marcarTransporte(personaId, necesita) {
     await espera(); soloLectura();
@@ -1324,7 +1384,7 @@ for (const k of ['registrarPersona', 'resolverUbicacion', 'confirmarImportacion'
 const ESCRITURAS: (keyof Api)[] = ['crearLider', 'registrarPersona', 'eliminarPersona', 'resolverUbicacion', 'crearImportacion', 'cargarFilas',
   'confirmarImportacion', 'cancelarImportacion', 'crearEleccion', 'digitarE14', 'corregirDigitacion', 'resolverE14', 'importarE14',
   'vincularUsuario', 'desactivarUsuario', 'reactivarUsuario', 'cambiarRol', 'invitarUsuario', 'reenviarAcceso',
-  'configurarPolitica', 'atenderSolicitud', 'importarHistorico', 'eliminarHistorico', 'configurarFechasMeta', 'cambiarMeta', 'crearEvento', 'cerrarEvento', 'marcarTransporte', 'cargarLecturasE14', 'revisarLecturaE14', 'quitarDosPasosDe', 'inscribirDosPasos', 'confirmarDosPasos', 'quitarDosPasos'];
+  'configurarPolitica', 'atenderSolicitud', 'importarHistorico', 'eliminarHistorico', 'configurarFechasMeta', 'cambiarMeta', 'crearEvento', 'cerrarEvento', 'registrarAsistenciaPuerta', 'marcarTransporte', 'cargarLecturasE14', 'revisarLecturaE14', 'quitarDosPasosDe', 'inscribirDosPasos', 'confirmarDosPasos', 'quitarDosPasos'];
 for (const k of ESCRITURAS) {
   const original = api[k] as (...a: unknown[]) => Promise<unknown>;
   (api as unknown as Record<string, unknown>)[k] = async (...a: unknown[]) => {
