@@ -5,7 +5,7 @@ import type {
   Api, Barrio, Demografia, FilaBarrio, FilaImportacion, PuestoCenso, Tendencia,
   Eleccion, EstadoMesa, CalidadLider, PuestoCodigos, RegistrosMesa, ResultadoFilaE14, LiderE14, LocalidadE14, MesaE14, PuestoE14, TotalesE14, GrupoRevision, Importacion, Lider, Localidad, MiembroEquipo,
   PersonaFila, Puesto, Rol, Sesion, Sexo, Sugerencia, Compromiso, Testigo,
-  FilaAnaliticaEvento, ResultadoPuerta, Politica, SolicitudDatos, AccionSensible, FactorDosPasos, Historico, PotencialPuesto, FilaHistoricoResultado, MetaLider, RankingFila, Semaforo, Evento, Asistente, LecturaE14, ResultadoLectura,
+  FilaAnaliticaEvento, ResultadoPuerta, Incidencia, PuestoDiaD, TipoIncidencia, Politica, SolicitudDatos, AccionSensible, FactorDosPasos, Historico, PotencialPuesto, FilaHistoricoResultado, MetaLider, RankingFila, Semaforo, Evento, Asistente, LecturaE14, ResultadoLectura,
 } from './tipos';
 import QRCode from 'qrcode';
 import { TERMINOS_VERSION } from './tipos';
@@ -192,7 +192,32 @@ const oyentes = new Set<() => void>();
 const avisar = () => oyentes.forEach((f) => f());
 
 const votos = new Map<string, Set<string>>();
-const testigosDemo: { id: number; eleccion: string; persona_id: string; puesto_id: number; mesas: number[] }[] = [];
+const testigosDemo: { id: number; eleccion: string; persona_id: string; puesto_id: number; mesas: number[]; token: string; llego_en: string | null }[] = [];
+const incidenciasDemo: { id: number; eleccion: string; puesto_id: number; mesa: number | null; tipo: TipoIncidencia; grave: boolean; detalle: string | null; de_testigo: boolean; en: string; resuelta_en: string | null }[] = [];
+// Día D de muestra: testigos en los puestos con más gente (unos ya llegaron) y algunas incidencias
+function validarIncidenciaDemo(puestoId: number, d: { tipo: string; mesa: number | null; detalle: string }) {
+  if (!d.tipo) throw new Error('Elige qué pasó.');
+  if (d.tipo === 'otro' && d.detalle.trim().length < 5) throw new Error('Cuenta brevemente qué pasó.');
+  const pu = PUESTOS.find((x) => x.id === puestoId);
+  if (!pu) throw new Error('Elige el puesto.');
+  if (d.mesa != null && (d.mesa < 1 || d.mesa > (pu.mesas_total ?? 0))) throw new Error(`Ese puesto tiene mesas de la 1 a la ${pu.mesas_total}`);
+}
+function sembrarDiaD() {
+  if (testigosDemo.length || incidenciasDemo.length) return;
+  const porPuesto = new Map<number, string[]>();
+  for (const p of personas) if (!p.eliminada && p.puestoId && p.telefono) porPuesto.set(p.puestoId, [...(porPuesto.get(p.puestoId) ?? []), p.id]);
+  const top = [...porPuesto.entries()].sort((a, b) => b[1].length - a[1].length).slice(0, 12);
+  top.forEach(([puestoId, ids], i) => {
+    testigosDemo.push({ id: i + 1, eleccion: 'e-1', persona_id: ids[0], puesto_id: puestoId, mesas: [], token: `demotestigo${i + 1}`,
+      llego_en: i % 3 === 2 ? null : new Date(Date.now() - (90 - i * 5) * 60_000).toISOString() });
+  });
+  const hace = (min: number) => new Date(Date.now() - min * 60_000).toISOString();
+  incidenciasDemo.push(
+    { id: 1, eleccion: 'e-1', puesto_id: top[0][0], mesa: 3, tipo: 'material', grave: false, detalle: 'Faltan tarjetones de Cámara en la mesa 3', de_testigo: true, en: hace(70), resuelta_en: hace(40) },
+    { id: 2, eleccion: 'e-1', puesto_id: top[1][0], mesa: null, tipo: 'orden_publico', grave: true, detalle: 'Riña a la entrada del puesto', de_testigo: true, en: hace(25), resuelta_en: null },
+    { id: 3, eleccion: 'e-1', puesto_id: top[4][0], mesa: 7, tipo: 'jurados', grave: false, detalle: 'Un jurado no llegó; la mesa abrió tarde', de_testigo: false, en: hace(12), resuelta_en: null },
+  );
+}
 const oyentesDatos = new Set<(t: 'registros' | 'e14') => void>();
 
 // Enlace de registro: fijo en la demostración (cada carga empieza de cero)
@@ -852,17 +877,17 @@ export const api: Api = {
         no_apoya: c('no_apoya'), numero_errado: c('numero_errado'), contactados: ps.filter((p) => (p.contactosN ?? 0) > 0).length };
     });
   },
-  async votosMarcados(eleccionId) {
+  async recordados(eleccionId) {
     await espera(60);
     const ids = new Set(visibles().map((p) => p.id));
     return new Set([...(votos.get(eleccionId) ?? [])].filter((x) => ids.has(x)));
   },
-  async marcarVoto(eleccionId, personaId, voto) {
+  async marcarRecordado(eleccionId, personaId, recordado) {
     await espera(60); soloLectura();
-    if (!['admin', 'coordinador', 'lider'].includes(yo().rol)) throw new Error('Tu rol no puede marcar votos');
+    if (!['admin', 'coordinador', 'lider'].includes(yo().rol)) throw new Error('Tu rol no puede marcar recordatorios');
     if (!visibles().some((p) => p.id === personaId)) throw new Error('Esa persona no está en tu lista');
     const s = votos.get(eleccionId) ?? new Set<string>();
-    if (voto) s.add(personaId); else s.delete(personaId);
+    if (recordado) s.add(personaId); else s.delete(personaId);
     votos.set(eleccionId, s);
     setTimeout(() => oyentesDatos.forEach((f) => f('registros')), 0);
   },
@@ -870,29 +895,103 @@ export const api: Api = {
     await espera();
     const base = yo().rol === 'candidato' ? personas.filter((p) => !p.eliminada) : visibles();
     const s = votos.get(eleccionId) ?? new Set<string>();
-    const m = new Map<string, { lider_id: string; lider: string; localidad_id: number | null; localidad: string; personas: number; votaron: number }>();
+    const m = new Map<string, { lider_id: string; lider: string; localidad_id: number | null; localidad: string; personas: number; recordados: number }>();
     for (const p of base) {
       const puesto = PUESTOS.find((x) => x.id === p.puestoId);
       const loc = puesto ? LOCALIDADES.find((l) => l.id === puesto.localidad_id) : undefined;
       const k = `${p.liderId}|${loc?.id ?? ''}`;
-      const f = m.get(k) ?? { lider_id: p.liderId, lider: lideres.find((l) => l.id === p.liderId)?.nombre ?? '', localidad_id: loc?.id ?? null, localidad: loc?.nombre ?? 'Sin lugar de votación', personas: 0, votaron: 0 };
-      f.personas++; if (s.has(p.id)) f.votaron++;
+      const f = m.get(k) ?? { lider_id: p.liderId, lider: lideres.find((l) => l.id === p.liderId)?.nombre ?? '', localidad_id: loc?.id ?? null, localidad: loc?.nombre ?? 'Sin lugar de votación', personas: 0, recordados: 0 };
+      f.personas++; if (s.has(p.id)) f.recordados++;
       m.set(k, f);
     }
     return [...m.values()];
   },
+  async puestosDiaD(eleccionId): Promise<PuestoDiaD[]> {
+    await espera();
+    if (!['admin', 'coordinador', 'candidato'].includes(yo().rol)) return [];
+    sembrarDiaD();
+    const ins = new Map<number, number>();
+    for (const p of personas) if (!p.eliminada && p.puestoId) ins.set(p.puestoId, (ins.get(p.puestoId) ?? 0) + 1);
+    const ids = new Set([...ins.keys(), ...testigosDemo.filter((t) => t.eleccion === eleccionId).map((t) => t.puesto_id), ...incidenciasDemo.filter((i) => i.eleccion === eleccionId).map((i) => i.puesto_id)]);
+    return [...ids].map((id) => {
+      const pu = PUESTOS.find((x) => x.id === id)!;
+      const ts = testigosDemo.filter((t) => t.eleccion === eleccionId && t.puesto_id === id);
+      const abiertas = incidenciasDemo.filter((i) => i.eleccion === eleccionId && i.puesto_id === id && !i.resuelta_en);
+      return { localidad_id: pu.localidad_id, localidad: LOCALIDADES.find((l) => l.id === pu.localidad_id)?.nombre ?? '', puesto_id: id, puesto: pu.nombre,
+        inscritos: ins.get(id) ?? 0, testigos: ts.length, llegaron: ts.filter((t) => t.llego_en).length,
+        incidencias_abiertas: abiertas.length, incidencias_graves: abiertas.filter((i) => i.grave).length };
+    });
+  },
+  async incidencias(eleccionId): Promise<Incidencia[]> {
+    await espera();
+    if (!['admin', 'coordinador', 'candidato'].includes(yo().rol)) return [];
+    sembrarDiaD();
+    return incidenciasDemo.filter((i) => i.eleccion === eleccionId).map((i) => {
+      const pu = PUESTOS.find((x) => x.id === i.puesto_id)!;
+      return { id: i.id, localidad_id: pu.localidad_id, localidad: LOCALIDADES.find((l) => l.id === pu.localidad_id)?.nombre ?? '', puesto_id: pu.id, puesto: pu.nombre,
+        mesa: i.mesa, tipo: i.tipo, grave: i.grave, detalle: i.detalle, de_testigo: i.de_testigo, en: i.en, resuelta_en: i.resuelta_en };
+    }).sort((a, b) => b.en.localeCompare(a.en));
+  },
+  async reportarIncidencia(eleccionId, d) {
+    await espera(); soloLectura();
+    if (!['admin', 'coordinador', 'lider'].includes(yo().rol)) throw new Error('Tu rol no puede reportar incidencias');
+    validarIncidenciaDemo(d.puestoId, d);
+    incidenciasDemo.push({ id: incidenciasDemo.length + 1, eleccion: eleccionId, puesto_id: d.puestoId, mesa: d.mesa, tipo: d.tipo as TipoIncidencia, grave: d.grave,
+      detalle: d.detalle.trim() || null, de_testigo: false, en: new Date().toISOString(), resuelta_en: null });
+    setTimeout(() => oyentesDatos.forEach((f) => f('registros')), 0);
+  },
+  async resolverIncidencia(id, resuelta) {
+    await espera(); soloLectura();
+    if (!['admin', 'coordinador'].includes(yo().rol)) throw new Error('Solo administradores y coordinadores');
+    const i = incidenciasDemo.find((x) => x.id === id);
+    if (!i) throw new Error('Incidencia no encontrada');
+    i.resuelta_en = resuelta ? i.resuelta_en ?? new Date().toISOString() : null;
+  },
+  async marcarLlegadaTestigo(id, llego) {
+    await espera(); soloLectura();
+    if (!['admin', 'coordinador'].includes(yo().rol)) throw new Error('Solo administradores y coordinadores');
+    const t = testigosDemo.find((x) => x.id === id);
+    if (!t) throw new Error('Testigo no encontrado');
+    t.llego_en = llego ? t.llego_en ?? new Date().toISOString() : null;
+  },
+  async testigoInfo(token) {
+    await espera();
+    sembrarDiaD();
+    const t = testigosDemo.find((x) => x.token === token);
+    if (!t) return null;
+    const p = personas.find((x) => x.id === t.persona_id)!;
+    const pu = PUESTOS.find((x) => x.id === t.puesto_id)!;
+    return { nombre: p.nombres, campana: 'Campaña de demostración', eleccion: elecciones.find((e) => e.id === t.eleccion)?.nombre ?? '', puesto: pu.nombre, direccion: pu.direccion,
+      localidad: LOCALIDADES.find((l) => l.id === pu.localidad_id)?.nombre ?? '', mesas: t.mesas, mesas_total: pu.mesas_total, llego_en: t.llego_en };
+  },
+  async testigoLlegue(token) {
+    await espera();
+    const t = testigosDemo.find((x) => x.token === token);
+    if (!t) throw new Error('Este enlace ya no es válido.');
+    t.llego_en = t.llego_en ?? new Date().toISOString();
+  },
+  async testigoIncidencia(token, d) {
+    await espera();
+    const t = testigosDemo.find((x) => x.token === token);
+    if (!t) throw new Error('Este enlace ya no es válido.');
+    validarIncidenciaDemo(t.puesto_id, d);
+    incidenciasDemo.push({ id: incidenciasDemo.length + 1, eleccion: t.eleccion, puesto_id: t.puesto_id, mesa: d.mesa, tipo: d.tipo as TipoIncidencia, grave: d.grave,
+      detalle: d.detalle.trim() || null, de_testigo: true, en: new Date().toISOString(), resuelta_en: null });
+  },
   async testigos(eleccionId) {
     await espera();
     if (!['admin', 'coordinador'].includes(yo().rol)) return [];
+    sembrarDiaD();
     return testigosDemo.filter((t) => t.eleccion === eleccionId).map((t) => {
       const p = personas.find((x) => x.id === t.persona_id)!;
       const pu = PUESTOS.find((x) => x.id === t.puesto_id)!;
       return { id: t.id, persona_id: p.id, nombres: p.nombres, apellidos: p.apellidos, cedula: p.cedula, telefono: p.telefono, puesto_id: pu.id, puesto: pu.nombre,
-        localidad: LOCALIDADES.find((l) => l.id === pu.localidad_id)?.nombre ?? '', mesas: t.mesas, lider: lideres.find((l) => l.id === p.liderId)?.nombre ?? null } as Testigo;
+        localidad: LOCALIDADES.find((l) => l.id === pu.localidad_id)?.nombre ?? '', mesas: t.mesas, lider: lideres.find((l) => l.id === p.liderId)?.nombre ?? null, token: t.token, llego_en: t.llego_en } as Testigo;
     });
   },
   async coberturaTestigos(eleccionId) {
     await espera();
+    sembrarDiaD();
     const m = new Map<string, { localidad_id: number; localidad: string; puesto_id: number; puesto: string; mesa: number; simpatizantes: number; cubierta: boolean }>();
     for (const p of personas) {
       if (p.eliminada || !p.puestoId || !p.mesa) continue;
@@ -917,7 +1016,8 @@ export const api: Api = {
     if (mesas.some((m) => m < 1 || m > (pu.mesas_total ?? 0))) throw new Error(`Ese puesto tiene mesas de la 1 a la ${pu.mesas_total}`);
     const previo = testigosDemo.find((t) => t.eleccion === eleccionId && t.persona_id === personaId);
     if (previo) Object.assign(previo, { puesto_id: puestoId, mesas: [...new Set(mesas)].sort((a, b) => a - b) });
-    else testigosDemo.push({ id: testigosDemo.length + 1, eleccion: eleccionId, persona_id: personaId, puesto_id: puestoId, mesas: [...new Set(mesas)].sort((a, b) => a - b) });
+    else testigosDemo.push({ id: Math.max(0, ...testigosDemo.map((t) => t.id)) + 1, eleccion: eleccionId, persona_id: personaId, puesto_id: puestoId, mesas: [...new Set(mesas)].sort((a, b) => a - b),
+      token: `demotestigo${Date.now().toString(36)}`, llego_en: null });
   },
   async quitarTestigo(id) {
     await espera(); soloLectura();
@@ -1384,7 +1484,7 @@ for (const k of ['registrarPersona', 'resolverUbicacion', 'confirmarImportacion'
 const ESCRITURAS: (keyof Api)[] = ['crearLider', 'registrarPersona', 'eliminarPersona', 'resolverUbicacion', 'crearImportacion', 'cargarFilas',
   'confirmarImportacion', 'cancelarImportacion', 'crearEleccion', 'digitarE14', 'corregirDigitacion', 'resolverE14', 'importarE14',
   'vincularUsuario', 'desactivarUsuario', 'reactivarUsuario', 'cambiarRol', 'invitarUsuario', 'reenviarAcceso',
-  'configurarPolitica', 'atenderSolicitud', 'importarHistorico', 'eliminarHistorico', 'configurarFechasMeta', 'cambiarMeta', 'crearEvento', 'cerrarEvento', 'registrarAsistenciaPuerta', 'marcarTransporte', 'cargarLecturasE14', 'revisarLecturaE14', 'quitarDosPasosDe', 'inscribirDosPasos', 'confirmarDosPasos', 'quitarDosPasos'];
+  'configurarPolitica', 'atenderSolicitud', 'importarHistorico', 'eliminarHistorico', 'configurarFechasMeta', 'cambiarMeta', 'crearEvento', 'cerrarEvento', 'registrarAsistenciaPuerta', 'marcarTransporte', 'marcarRecordado', 'reportarIncidencia', 'resolverIncidencia', 'marcarLlegadaTestigo', 'cargarLecturasE14', 'revisarLecturaE14', 'quitarDosPasosDe', 'inscribirDosPasos', 'confirmarDosPasos', 'quitarDosPasos'];
 for (const k of ESCRITURAS) {
   const original = api[k] as (...a: unknown[]) => Promise<unknown>;
   (api as unknown as Record<string, unknown>)[k] = async (...a: unknown[]) => {

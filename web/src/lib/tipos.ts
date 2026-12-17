@@ -212,8 +212,18 @@ export const COMPROMISOS: Record<Compromiso, string> = {
   sin_contactar: 'Sin contactar', confirmado: 'Confirmado', dudoso: 'Dudoso', no_apoya: 'No apoya', numero_errado: 'Número equivocado',
 };
 export interface SeguimientoLider { lider_id: string; nombre: string; total: number; sin_contactar: number; confirmados: number; dudosos: number; no_apoya: number; numero_errado: number; contactados: number }
-export interface DiaDFila { lider_id: string; lider: string; localidad_id: number | null; localidad: string; personas: number; votaron: number }
-export interface Testigo { id: number; persona_id: string; nombres: string; apellidos: string; cedula: string; telefono: string | null; puesto_id: number; puesto: string; localidad: string; mesas: number[]; lider: string | null }
+export interface DiaDFila { lider_id: string; lider: string; localidad_id: number | null; localidad: string; personas: number; recordados: number }
+/** Día D: semáforo por puesto */
+export interface PuestoDiaD { localidad_id: number; localidad: string; puesto_id: number; puesto: string; inscritos: number; testigos: number; llegaron: number; incidencias_abiertas: number; incidencias_graves: number }
+export type TipoIncidencia = 'material' | 'jurados' | 'orden_publico' | 'presion' | 'conteo' | 'otro';
+export const TIPOS_INCIDENCIA: Record<TipoIncidencia, string> = {
+  material: 'Falta material o tarjetones', jurados: 'Problema con los jurados', orden_publico: 'Orden público o seguridad',
+  presion: 'Presión o compra de votos', conteo: 'Irregularidad en el conteo', otro: 'Otra cosa',
+};
+export interface Incidencia { id: number; localidad_id: number; localidad: string; puesto_id: number; puesto: string; mesa: number | null; tipo: TipoIncidencia; grave: boolean; detalle: string | null; de_testigo: boolean; en: string; resuelta_en: string | null }
+export interface NuevaIncidencia { puestoId: number; mesa: number | null; tipo: TipoIncidencia | ''; grave: boolean; detalle: string }
+export interface InfoTestigo { nombre: string; campana: string; eleccion: string; puesto: string; direccion: string | null; localidad: string; mesas: number[]; mesas_total: number | null; llego_en: string | null }
+export interface Testigo { id: number; persona_id: string; nombres: string; apellidos: string; cedula: string; telefono: string | null; puesto_id: number; puesto: string; localidad: string; mesas: number[]; lider: string | null; token: string; llego_en: string | null }
 export interface CoberturaMesa { localidad_id: number; localidad: string; puesto_id: number; puesto: string; mesa: number; simpatizantes: number; cubierta: boolean }
 export interface AlertaCalidad { tipo: 'celular_repetido' | 'nombre_repetido' | 'rafaga'; titulo: string; lideres: string; personas: number; persona_ids: string[] }
 
@@ -421,9 +431,18 @@ export interface Api {
   registrarContacto(personaId: string, resultado: ResultadoContacto, canal: 'llamada' | 'whatsapp' | 'visita' | 'otro', nota?: string): Promise<void>;
   seguimientoLideres(): Promise<SeguimientoLider[]>;
   // día D
-  votosMarcados(eleccionId: string): Promise<Set<string>>;
-  marcarVoto(eleccionId: string, personaId: string, voto: boolean): Promise<void>;
+  recordados(eleccionId: string): Promise<Set<string>>;
+  marcarRecordado(eleccionId: string, personaId: string, recordado: boolean): Promise<void>;
   diaD(eleccionId: string): Promise<DiaDFila[]>;
+  puestosDiaD(eleccionId: string): Promise<PuestoDiaD[]>;
+  incidencias(eleccionId: string): Promise<Incidencia[]>;
+  reportarIncidencia(eleccionId: string, d: NuevaIncidencia): Promise<void>;
+  resolverIncidencia(id: number, resuelta: boolean): Promise<void>;
+  marcarLlegadaTestigo(id: number, llego: boolean): Promise<void>;
+  // página del testigo (enlace personal, sin sesión)
+  testigoInfo(token: string): Promise<InfoTestigo | null>;
+  testigoLlegue(token: string): Promise<void>;
+  testigoIncidencia(token: string, d: Omit<NuevaIncidencia, 'puestoId'>): Promise<void>;
   // testigos
   testigos(eleccionId: string): Promise<Testigo[]>;
   coberturaTestigos(eleccionId: string): Promise<CoberturaMesa[]>;

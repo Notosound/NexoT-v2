@@ -8,7 +8,7 @@ import type {
   SeguimientoLider, DiaDFila, Testigo, CoberturaMesa, AlertaCalidad,
   Politica, SolicitudDatos, DatoTitular, AccionSensible, Historico, PotencialPuesto, FilaHistoricoResultado, MetaLider, FechasMeta, RankingFila, Evento, LecturaE14, ResultadoLectura, EstadoMesa,
 } from './tipos';
-import { AVISO_IMPORTAR_VERSION, AVISO_VERSION, type FilaAnaliticaEvento, type ResultadoPuerta } from './tipos';
+import { AVISO_IMPORTAR_VERSION, AVISO_VERSION, type FilaAnaliticaEvento, type Incidencia, type InfoTestigo, type PuestoDiaD, type ResultadoPuerta } from './tipos';
 import { edadDesde, hoyISO } from './utilidades';
 
 const url = import.meta.env.VITE_SUPABASE_URL as string | undefined;
@@ -504,12 +504,37 @@ export const api: Api = {
   async seguimientoLideres() {
     return vista<SeguimientoLider>('v_seguimiento_lideres', {}, 'nombre');
   },
-  async votosMarcados(eleccionId) {
+  async recordados(eleccionId) {
     const filas = await todas((a, b) => sb.from('votos_marcados').select('persona_id').eq('eleccion_id', eleccionId).range(a, b)) as { persona_id: string }[];
     return new Set(filas.map((f) => f.persona_id));
   },
-  async marcarVoto(eleccionId, personaId, voto) {
-    ok(await sb.rpc('marcar_voto', { p_eleccion: eleccionId, p_persona: personaId, p_voto: voto }));
+  async marcarRecordado(eleccionId, personaId, recordado) {
+    ok(await sb.rpc('marcar_recordado', { p_eleccion: eleccionId, p_persona: personaId, p_recordado: recordado }));
+  },
+  async puestosDiaD(eleccionId) {
+    return vista<PuestoDiaD>('v_dia_d_puestos', { eleccion_id: eleccionId });
+  },
+  async incidencias(eleccionId) {
+    return vista<Incidencia>('v_incidencias', { eleccion_id: eleccionId }, 'en desc');
+  },
+  async reportarIncidencia(eleccionId, d) {
+    ok(await sb.rpc('reportar_incidencia', { p_eleccion: eleccionId, p: { puesto_id: d.puestoId, mesa: d.mesa, tipo: d.tipo, grave: d.grave, detalle: d.detalle } }));
+  },
+  async resolverIncidencia(id, resuelta) {
+    ok(await sb.rpc('resolver_incidencia', { p_id: id, p_resuelta: resuelta }));
+  },
+  async marcarLlegadaTestigo(id, llego) {
+    ok(await sb.rpc('marcar_llegada_testigo', { p_id: id, p_llego: llego }));
+  },
+  async testigoInfo(token) {
+    const r = lista(await sb.rpc('testigo_info', { p_token: token })) as InfoTestigo[];
+    return r[0] ?? null;
+  },
+  async testigoLlegue(token) {
+    ok(await sb.rpc('testigo_llegue', { p_token: token }));
+  },
+  async testigoIncidencia(token, d) {
+    ok(await sb.rpc('testigo_incidencia', { p_token: token, p: { mesa: d.mesa, tipo: d.tipo, grave: d.grave, detalle: d.detalle } }));
   },
   async diaD(eleccionId) {
     return vista<DiaDFila>('v_dia_d', { eleccion_id: eleccionId });

@@ -165,7 +165,7 @@ const AVANZADO = [
   { a: '/analisis', icono: BarChart3, titulo: 'Análisis', texto: 'Hallazgos, comparación con la elección anterior y simulación' },
   { a: '/metas', icono: Target, titulo: 'Metas de los líderes', texto: 'Quién va al día, quién va atrás y el ranking de la semana' },
   { a: '/eventos', icono: CalendarDays, titulo: 'Eventos', texto: 'Asistencia y nuevos registros en cada evento' },
-  { a: '/dia-d', icono: CalendarCheck, titulo: 'Día D', texto: 'El día de la elección: quiénes ya votaron, por puesto' },
+  { a: '/dia-d', icono: CalendarCheck, titulo: 'Día D', texto: 'El día de la elección en vivo: testigos, incidencias y E14' },
   { a: '/e14', icono: Vote, titulo: 'Resultados E14', texto: 'Votos reales por mesa frente a los simpatizantes' },
 ];
 
