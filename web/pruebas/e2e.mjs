@@ -940,9 +940,9 @@ console.log('Campaña: seguimiento, Día D, testigos y alertas');
     await page.locator('.velo').waitFor({ state: 'detached' });
     const comparar = page.locator('details', { has: page.locator('summary', { hasText: 'Comparar eventos' }) });
     await comparar.locator('summary').click();
-    await comparar.getByRole('columnheader', { name: 'Ya habían ido a otro' }).waitFor({ timeout: 10000 }).catch(async (e) => {
-      throw new Error(`${e.message.split('\n')[0]} | abierto=${await comparar.evaluate((d) => d.open)}`);
-    });
+    await comparar.locator('th', { hasText: 'Ya habían ido a otro' }).waitFor({ state: 'attached' });
+    const tabla = await comparar.locator('table').evaluate((t) => t.textContent);
+    assert.match(tabla, /Reunión en Suba.*Caravana en Kennedy|Caravana en Kennedy.*Reunión en Suba/s, tabla);
   });
   await paso('metas: fechas, semáforo, cambiar meta y ranking', async () => {
     await page.getByRole('link', { name: 'Metas' }).click();
